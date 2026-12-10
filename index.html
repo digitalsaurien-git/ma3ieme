@@ -588,7 +588,7 @@ body {
 /* TOAST */
 .toast {
   position: fixed;
-  bottom: calc(20px + env(safe-area-inset-bottom,0px));
+  bottom: calc(84px + env(safe-area-inset-bottom,0px));
   left: 50%;
   transform: translateX(-50%) translateY(20px);
   background: var(--card);
@@ -765,6 +765,92 @@ body {
   margin: 0 0 10px; padding-top: 4px;
 }
 
+/* ── BREVET BLANC ── */
+.bb-home { display:flex; flex-direction:column; gap:14px; }
+.bb-lead { font-size:0.95rem; line-height:1.55; color:var(--text2); }
+.bb-box { background:var(--card); border-radius:var(--radius); padding:16px; margin-bottom:14px; }
+.bb-box h2 { font-size:1.2rem; margin-bottom:10px; }
+.bb-box h3 { font-size:1rem; margin-bottom:10px; }
+.bb-box p { line-height:1.6; margin-bottom:10px; }
+.bb-center { text-align:center; }
+.bb-muted { color:var(--text2); font-size:0.88rem; line-height:1.5; }
+.bb-small { font-size:0.82rem; }
+.bb-hint { display:block; font-size:0.8rem; font-weight:500; color:var(--text2); margin-top:4px; }
+.bb-big { font-size:2.4rem; font-weight:800; color:var(--yellow); margin:6px 0; font-variant-numeric:tabular-nums; }
+.bb-big small { font-size:1rem; color:var(--text2); font-weight:600; }
+.bb-big.over, .bb-timer.over { color:var(--orange, #e17055); }
+.bb-card { background:var(--card); border-radius:var(--radius); padding:14px; display:flex; flex-direction:column; gap:12px; }
+.bb-card-top { display:flex; align-items:center; gap:12px; }
+.bb-emoji { font-size:1.9rem; }
+.bb-card-title { flex:1; min-width:0; display:flex; flex-direction:column; gap:2px; }
+.bb-card-title b { font-size:1.02rem; }
+.bb-card-title small { color:var(--text2); font-size:0.8rem; }
+.bb-card-status { text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:4px; }
+.bb-note { font-size:1.4rem; font-weight:800; color:var(--yellow); }
+.bb-note small { font-size:0.8rem; color:var(--text2); }
+.bb-tag { display:inline-block; font-size:0.72rem; font-weight:700; padding:3px 9px; border-radius:20px; background:var(--card2); color:var(--text2); }
+.bb-tag.run { background:rgba(253,203,110,0.18); color:var(--yellow); }
+.bb-wide { width:100%; padding:12px; font-size:0.95rem; }
+.bb-toggle { display:flex; gap:10px; align-items:flex-start; font-size:0.9rem; line-height:1.4; padding:12px 4px; }
+.bb-toggle input, .bb-crit input { width:20px; height:20px; flex-shrink:0; margin-top:1px; accent-color:var(--green); }
+.bb-parts { list-style:none; display:flex; flex-direction:column; gap:10px; margin:12px 0; }
+.bb-parts li { background:var(--card2); border-radius:10px; padding:10px 12px; line-height:1.45; }
+.bb-timer { position:sticky; top:0; z-index:5; text-align:center; font-weight:800; font-size:0.95rem; padding:8px; background:var(--bg); color:var(--yellow); font-variant-numeric:tabular-nums; }
+.bb-part { background:rgba(108,92,231,0.18); border-radius:10px; padding:10px 12px; margin:10px 0 12px; display:flex; flex-direction:column; gap:2px; }
+.bb-part span { font-size:0.82rem; color:var(--text2); }
+.bb-part-mini { font-size:0.78rem; color:var(--text2); margin:6px 0 10px; }
+.bb-doc { background:var(--card2); border-radius:10px; margin-bottom:12px; border:1px solid rgba(255,255,255,0.08); }
+.bb-doc summary { padding:10px 12px; font-weight:700; font-size:0.9rem; cursor:pointer; }
+.bb-doc-body { padding:0 14px 14px; font-size:0.95rem; line-height:1.65; }
+.bb-doc-body p { margin-bottom:10px; }
+.bb-text { font-family:Georgia, 'Times New Roman', serif; font-size:1rem; line-height:1.75; }
+.bb-src { font-size:0.8rem; color:var(--text2); line-height:1.5; }
+.bb-list { padding-left:20px; display:flex; flex-direction:column; gap:8px; }
+.bb-scroll { overflow-x:auto; }
+.bb-table { border-collapse:collapse; font-size:0.88rem; margin:6px 0; font-variant-numeric:tabular-nums; }
+.bb-table th, .bb-table td { border:1px solid rgba(255,255,255,0.2); padding:6px 9px; text-align:center; }
+.bb-table th { background:rgba(255,255,255,0.06); }
+.bb-figwrap { text-align:center; margin:12px 0; }
+.bb-fig { width:100%; max-width:280px; height:auto; }
+.bb-opts { display:flex; flex-direction:column; gap:10px; margin-top:14px; }
+.option-btn.bb-sel { border-color:var(--yellow); background:rgba(253,203,110,0.15); }
+.option-btn.bb-sel .option-letter { background:var(--yellow); color:#1a1a2e; }
+.bb-input, .bb-area, .bb-select, .bb-num { width:100%; background:var(--bg2); color:var(--text); border:2px solid rgba(255,255,255,0.15); border-radius:10px; padding:12px; font-size:1.05rem; font-family:inherit; margin-top:14px; }
+.bb-area { line-height:1.5; resize:vertical; }
+.bb-input:focus, .bb-area:focus, .bb-blank:focus { outline:none; border-color:var(--yellow); }
+.bb-num { width:76px; margin:0; padding:8px; text-align:center; }
+.bb-nav { display:flex; justify-content:space-between; gap:12px; margin:16px 0 24px; }
+.bb-nav .btn { padding:12px 18px; font-size:0.95rem; }
+.bb-ghost { background:var(--card); color:var(--text); }
+.bb-tts { display:flex; flex-direction:column; gap:10px; margin:14px 0; }
+.bb-tts-row { display:flex; flex-wrap:wrap; gap:8px; }
+.bb-chip { background:var(--card2); color:var(--text); border:1px solid rgba(255,255,255,0.15); border-radius:20px; padding:6px 12px; font-size:0.85rem; cursor:pointer; }
+.bb-dictee { font-family:Georgia, serif; font-size:1.05rem; line-height:2.3; }
+.bb-blank { background:var(--bg2); color:var(--yellow); border:none; border-bottom:2px solid var(--yellow); font-size:1rem; font-family:inherit; padding:2px 4px; margin:0 2px; max-width:100%; }
+.bb-match { display:flex; flex-direction:column; gap:4px; margin-top:12px; }
+.bb-match .bb-select { margin-top:0; font-size:0.95rem; padding:10px; }
+.bb-steps { padding-left:20px; display:flex; flex-direction:column; gap:10px; margin:14px 0; line-height:1.5; }
+.bb-label { font-size:0.78rem; font-weight:700; color:var(--text2); text-transform:uppercase; letter-spacing:0.05em; margin:16px 0 6px; }
+.bb-answer { background:var(--bg2); border-radius:10px; padding:10px 12px; line-height:1.55; white-space:pre-wrap; }
+.bb-model { background:rgba(0,184,148,0.12); border-left:3px solid var(--green); border-radius:8px; padding:10px 12px; line-height:1.6; margin-top:6px; }
+.bb-crit { display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06); line-height:1.45; font-size:0.95rem; }
+.bb-partline { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:0.92rem; }
+.bb-weak { padding-left:22px; display:flex; flex-direction:column; gap:6px; line-height:1.4; }
+.bb-res { border-radius:10px; background:var(--card2); margin-bottom:8px; }
+.bb-res summary { display:flex; align-items:center; gap:10px; padding:10px 12px; cursor:pointer; list-style:none; }
+.bb-res summary::-webkit-details-marker { display:none; }
+.bb-res-q { flex:1; min-width:0; font-size:0.86rem; line-height:1.4; }
+.bb-res-pts { font-size:0.8rem; color:var(--text2); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.bb-res-body { padding:0 12px 12px; display:flex; flex-direction:column; gap:8px; font-size:0.9rem; line-height:1.55; }
+.bb-explain { color:var(--text2); }
+.bb-warn { color:var(--yellow); }
+.bb-dictee-fix { line-height:2; }
+.bb-dictee-fix .ok { color:var(--green); }
+.bb-dictee-fix .ko { color:var(--text); }
+.bb-dictee-fix s { color:var(--red); }
+.bb-paper-row { display:flex; flex-wrap:wrap; align-items:center; gap:10px; justify-content:space-between; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:0.88rem; }
+.bb-paper-row > span:first-child { flex:1 1 180px; min-width:0; }
+
 /* LARGE SCREEN SIDEBAR */
 @media (min-width: 1024px) {
   body { display: flex; min-height: 100vh; }
@@ -838,6 +924,7 @@ body {
 
 <!-- BOTTOM NAV -->
 <nav class="bottom-nav" id="bottomNav">
+  <button class="bottom-nav-btn" onclick="showBrevet()" id="bnBrevet" title="Brevet blanc">🎓<span>Brevet</span></button>
   <button class="bottom-nav-btn" onclick="showShop()" id="bnShop" title="Boutique">🏪<span>Boutique</span></button>
   <button class="bottom-nav-btn" onclick="showMonster()" id="bnMonster" title="Mon Guerrier">⚔️<span>Guerrier</span></button>
   <button class="bottom-nav-btn" onclick="showBestiary()" id="bnBestiary" title="Bestiaire">📜<span>Bestiaire</span></button>
@@ -918,6 +1005,11 @@ body {
 <div class="screen" id="screenBestiary">
   <div class="bestiary-intro">Gagne des XP pour révéler les créatures mythologiques cachées derrière les puzzles !</div>
   <div id="bestiaryList"></div>
+</div>
+
+<!-- SCREEN: BREVET BLANC -->
+<div class="screen" id="screenBrevet">
+  <div id="bbContent"></div>
 </div>
 
 <!-- SCREEN: CHAPTERS -->
@@ -1809,6 +1901,8 @@ function updateHeader(title, showBack) {
   if (showBack) btn.classList.add('visible'); else btn.classList.remove('visible');
 }
 function goBack() {
+  if (state.inBrevet && document.getElementById('screenBrevet').classList.contains('active')) { bbBack(); return; }
+  state.inBrevet = false;
   if (state.inDevoirQuiz) {
     state.inDevoirQuiz = false;
     showDevoirs();
@@ -2557,7 +2651,7 @@ function revealBeastPiece() {
 
 // ── Navigation vers les écrans Dojo ──
 function setBottomNavActive(id) {
-  ['bnShop','bnMonster','bnBestiary'].forEach(b => {
+  ['bnBrevet','bnShop','bnMonster','bnBestiary'].forEach(b => {
     const el = document.getElementById(b);
     if (el) el.classList.toggle('active', b === id);
   });
@@ -2717,6 +2811,577 @@ function renderBestiary() {
       puzzle.appendChild(cell);
     }
   });
+}
+
+// ── BREVET BLANC n°1 : contenu ──────────────────────────────
+// Construit sur les sujets officiels du DNB 2026 (métropole) et sur les documents
+// de cours d'Ilian. Seuls les chapitres déjà vus en classe sont notés.
+const BB_FIG = {
+  tableProp: '<table class="bb-table"><tr><td>6</td><td>18</td></tr><tr><td>12</td><td><b>a</b></td></tr></table>',
+  pie: '<svg viewBox="0 0 220 190" class="bb-fig" role="img" aria-label="Diagramme circulaire des réponses A, B, C, D"><g stroke="#eee" stroke-width="1.5"><path d="M110 95 L110 20 A75 75 0 0 1 185 95 Z" fill="rgba(253,203,110,0.35)"/><path d="M110 95 L185 95 A75 75 0 0 1 35 95 Z" fill="rgba(9,132,227,0.30)"/><path d="M110 95 L35 95 A75 75 0 0 1 56.97 41.97 Z" fill="rgba(0,184,148,0.30)"/><path d="M110 95 L56.97 41.97 A75 75 0 0 1 110 20 Z" fill="rgba(233,69,96,0.30)"/><path d="M110 82 L123 82 L123 95" fill="none"/></g><g fill="#eee" font-size="15" font-weight="700" text-anchor="middle"><text x="145" y="62">B</text><text x="110" y="140">A</text><text x="62" y="80">C</text><text x="90" y="45">D</text></g></svg>',
+  rect: '<svg viewBox="0 0 260 150" class="bb-fig" role="img" aria-label="Rectangle de 10 mm sur 5 mm"><rect x="30" y="25" width="200" height="100" fill="none" stroke="#eee" stroke-width="2"/><g stroke="#eee" fill="none"><path d="M30 37 H42 V25"/><path d="M218 125 V113 H230"/></g><g fill="#eee" font-size="14" text-anchor="middle"><text x="130" y="145">10 mm</text><text x="248" y="80">5 mm</text></g></svg>',
+  triDEF: '<svg viewBox="0 0 260 200" class="bb-fig" role="img" aria-label="Triangle DEF rectangle en E"><path d="M40 170 L40 50 L200 170 Z" fill="none" stroke="#eee" stroke-width="2"/><path d="M40 156 H54 V170" fill="none" stroke="#eee"/><g fill="#eee" font-size="15" font-weight="700"><text x="24" y="48">D</text><text x="24" y="185">E</text><text x="206" y="185">F</text></g><g fill="#fdcb6e" font-size="13"><text x="0" y="115">6 cm</text><text x="128" y="100">10 cm</text></g></svg>',
+  triABC: '<svg viewBox="0 0 260 200" class="bb-fig" role="img" aria-label="Triangle ABC"><path d="M50 170 L178 170 L50 74 Z" fill="none" stroke="#eee" stroke-width="2"/><g fill="#eee" font-size="15" font-weight="700"><text x="34" y="185">A</text><text x="184" y="185">B</text><text x="36" y="70">C</text></g><g fill="#fdcb6e" font-size="13"><text x="90" y="190">6,4 cm</text><text x="2" y="125">4,8 cm</text><text x="120" y="112">8 cm</text></g><text x="130" y="30" fill="#aaa" font-size="11">Figure pas en vraie grandeur</text></svg>'
+};
+
+const BB_EPREUVES = [
+// ───────────────────────── MATHS ─────────────────────────
+{
+  id: 'maths', title: 'Mathématiques', emoji: '📐', minutes: 45,
+  intro: 'Sujet officiel du brevet 2026 (métropole). Partie 1 : 20 min, <b>sans calculatrice</b>. Partie 2 : 25 min, calculatrice autorisée. Les exercices sur des chapitres pas encore vus (Thalès, fonctions) ont été retirés.',
+  parts: [
+    { id: 'p1', title: 'Partie 1 — Automatismes', sub: 'Sans calculatrice', outOf: 6 },
+    { id: 'p2', title: 'Partie 2 — Résolution de problèmes', sub: 'Calculatrice autorisée', outOf: 14 }
+  ],
+  docs: {
+    medailles: { title: 'Exercice 1 — Jeux paralympiques de Paris 2024', html: '<p>Nombre de médailles obtenues par 9 pays.</p><div class="bb-scroll"><table class="bb-table"><tr><th>Pays</th><th>Or</th><th>Argent</th><th>Bronze</th><th>Total</th></tr><tr><td>Chine</td><td>94</td><td>76</td><td>50</td><td>220</td></tr><tr><td>Grande-Bretagne</td><td>49</td><td>44</td><td>31</td><td>124</td></tr><tr><td>États-Unis</td><td>36</td><td>42</td><td>27</td><td>105</td></tr><tr><td>Pays-Bas</td><td>27</td><td>17</td><td>12</td><td>56</td></tr><tr><td>Brésil</td><td>25</td><td>26</td><td>38</td><td>89</td></tr><tr><td>Italie</td><td>24</td><td>15</td><td>32</td><td>71</td></tr><tr><td>Ukraine</td><td>22</td><td>28</td><td>32</td><td>82</td></tr><tr><td>France</td><td>19</td><td>28</td><td>28</td><td>75</td></tr><tr><td>Australie</td><td><b>?</b></td><td>17</td><td>28</td><td>63</td></tr></table></div>' },
+    bonbons: { title: 'Exercice 4 — Les sachets de bonbons', html: '<p>On dispose de <b>112 bonbons à la fraise</b> et de <b>140 bonbons au caramel</b>.</p><p>On veut faire des sachets <b>tous identiques</b> (même nombre de bonbons à la fraise et même nombre de bonbons au caramel dans chaque sachet), en utilisant <b>tous</b> les bonbons.</p>' }
+  },
+  items: [
+    { id: 'm1', part: 'p1', type: 'text', mode: 'expr', skill: 'Fractions et décimaux', q: 'Donne l’écriture fractionnaire de <b>0,75</b>.', accepts: ['3/4', '75/100'], answer: '3/4 (ou 75/100)', explain: '0,75 = 75/100 = 3/4.' },
+    { id: 'm2', part: 'p1', type: 'text', mode: 'num', value: -1.2, skill: 'Calcul avec les relatifs', q: 'Calcule : <b>−4,7 + 3,5</b>', answer: '−1,2', explain: 'On part de −4,7 et on avance de 3,5 : on arrive à −1,2.' },
+    { id: 'm3', part: 'p1', type: 'text', mode: 'num', value: 36, skill: 'Proportionnalité', q: 'Ce tableau est un tableau de proportionnalité. Quelle est la valeur de <b>a</b> ?', fig: 'tableProp', answer: '36', explain: 'On multiplie par 2 (6 → 12), donc a = 18 × 2 = 36.' },
+    { id: 'm4', part: 'p1', type: 'mcq', skill: 'Probabilités', q: 'Un sac contient 10 boules rouges, 4 boules bleues et 6 boules vertes. On tire une boule au hasard. Quelle est la probabilité de tirer une boule bleue ?', options: ['4/10', '4/20', '4/16', '1/4'], correct: 1, explain: 'Il y a 10 + 4 + 6 = 20 boules en tout, dont 4 bleues : 4/20 (= 1/5).' },
+    { id: 'm5', part: 'p1', type: 'mcq', skill: 'Équations', q: 'Quelle est la solution de l’équation <b>10x + 16 = −64</b> ?', options: ['x = −4,8', 'x = 8', 'x = −8', 'x = −6,4'], correct: 2, explain: '10x = −64 − 16 = −80, donc x = −80 ÷ 10 = −8.' },
+    { id: 'm6', part: 'p1', type: 'mcq', skill: 'Puissances de 10', q: 'Quelle est la notation scientifique de <b>0,004 58</b> ?', options: ['4,58 × 10³', '45,8 × 10⁻⁴', '4,58 × 10⁻³', '0,458 × 10⁻²'], correct: 2, explain: 'Un seul chiffre non nul avant la virgule : 4,58. On a décalé la virgule de 3 rangs vers la droite : × 10⁻³.' },
+    { id: 'm7', part: 'p1', type: 'text', mode: 'num', value: 6, skill: 'Statistiques', q: 'Les 24 élèves d’une classe ont répondu à une question (réponses A, B, C ou D). Le diagramme circulaire montre leurs réponses. Combien d’élèves ont choisi la réponse <b>B</b> ?', fig: 'pie', figCap: 'Figure redessinée d’après le sujet 2026', answer: '6', explain: 'Le secteur B est un quart de disque (angle droit) : 24 ÷ 4 = 6 élèves.' },
+    { id: 'm8', part: 'p1', type: 'mcq', skill: 'Périmètres', q: 'Quel est le périmètre de ce rectangle ?', fig: 'rect', options: ['30 mm', '50 mm', '15 mm', '25 mm'], correct: 0, explain: '10 + 5 + 10 + 5 = 30 mm.' },
+    { id: 'm9', part: 'p1', type: 'mcq', skill: 'Trigonométrie', q: 'Le triangle DEF est rectangle en E. Que vaut <b>cos(EDF)</b> ?', fig: 'triDEF', options: ['6/10', '10/6', '8/10', '6/8'], correct: 0, explain: 'cos = côté adjacent ÷ hypoténuse = DE ÷ DF = 6/10 (= 3/5).' },
+
+    { id: 'm10', part: 'p2', type: 'text', mode: 'num', value: 27, doc: 'medailles', skill: 'Lire un tableau', q: 'Combien de médailles d’or ont été obtenues par les Pays-Bas ?', answer: '27', explain: 'Ligne Pays-Bas, colonne Or : 27.' },
+    { id: 'm11', part: 'p2', type: 'text', mode: 'num', value: 18, doc: 'medailles', skill: 'Lire un tableau', q: 'Calcule le nombre de médailles d’or obtenues par l’Australie.', answer: '18', explain: '63 − 17 − 28 = 18.' },
+    { id: 'm12', part: 'p2', type: 'mcq', doc: 'medailles', skill: 'Pourcentages', q: 'Affirmation : « Plus de 20 % des médailles de la Grande-Bretagne sont des médailles de bronze. » Quel calcul montre qu’elle est vraie ?', options: ['31 ÷ 124 = 0,25, soit 25 %', '124 ÷ 31 = 4, soit 4 %', '31 ÷ 220 ≈ 0,14, soit 14 %', '49 ÷ 124 ≈ 0,40, soit 40 %'], correct: 0, explain: '31 médailles de bronze sur 124 au total : 31 ÷ 124 = 0,25 = 25 %, et 25 % > 20 %.' },
+    { id: 'm13', part: 'p2', type: 'text', mode: 'num', value: 82, doc: 'medailles', skill: 'Statistiques', q: 'Détermine la <b>médiane</b> de la série des totaux (colonne « Total »).', answer: '82', explain: 'On range les 9 totaux : 56 ; 63 ; 71 ; 75 ; <b>82</b> ; 89 ; 105 ; 124 ; 220. La 5e valeur est la médiane : 82.' },
+    { id: 'm14', part: 'p2', type: 'mcq', doc: 'medailles', skill: 'Statistiques', q: 'Que signifie cette médiane ?', options: ['Au moins la moitié des pays ont obtenu au moins 82 médailles', 'En moyenne, chacun des pays a obtenu 82 médailles', 'Le pays le mieux classé a obtenu 82 médailles d’or', 'Les 9 pays ont obtenu 82 médailles d’argent en tout'], correct: 0, explain: 'La médiane partage la série en deux moitiés : au moins la moitié des pays ont au moins 82 médailles.' },
+    { id: 'm15', part: 'p2', type: 'text', mode: 'num', value: 30, skill: 'Pourcentages', q: 'Le Brésil a obtenu 20 médailles d’argent en 2021 et 26 en 2024. Quel est le pourcentage d’augmentation ? (en %)', answer: '30 %', explain: 'Augmentation : 26 − 20 = 6. Et 6 ÷ 20 = 0,30 = 30 %.' },
+    { id: 'm16', part: 'p2', type: 'mcq', doc: 'bonbons', skill: 'Arithmétique', q: 'Peut-on constituer <b>16 sachets</b> ?', options: ['Non : 140 n’est pas divisible par 16 (140 = 16 × 8 + 12)', 'Oui : 112 est divisible par 16 (112 = 16 × 7)', 'Oui : 16 est un diviseur commun de 112 et de 140', 'Non : 16 est un nombre pair, comme 112 et 140'], correct: 0, explain: '112 = 16 × 7, mais 140 = 16 × 8 + 12 : il resterait 12 caramels. Impossible.' },
+    { id: 'm17', part: 'p2', type: 'text', mode: 'factors', target: { 2: 2, 5: 1, 7: 1 }, doc: 'bonbons', skill: 'Arithmétique', q: 'Donne la décomposition de <b>140</b> en produit de facteurs premiers.<br><span class="bb-hint">Écris par exemple 2x2x3 ou 2²x3</span>', answer: '2² × 5 × 7', explain: '140 = 2 × 70 = 2 × 2 × 35 = 2 × 2 × 5 × 7 = 2² × 5 × 7.' },
+    { id: 'm18', part: 'p2', type: 'text', mode: 'num', value: 28, doc: 'bonbons', skill: 'PGCD', q: 'Quel est le <b>nombre maximal</b> de sachets ?', answer: '28', explain: 'C’est le PGCD de 112 et 140. 112 = 2⁴ × 7 et 140 = 2² × 5 × 7, donc PGCD = 2² × 7 = 28.' },
+    { id: 'm19', part: 'p2', type: 'text', mode: 'num', value: 4, doc: 'bonbons', skill: 'PGCD', q: 'Dans ce cas, combien de bonbons <b>à la fraise</b> dans chaque sachet ?', answer: '4', explain: '112 ÷ 28 = 4.' },
+    { id: 'm20', part: 'p2', type: 'text', mode: 'num', value: 5, doc: 'bonbons', skill: 'PGCD', q: 'Et combien de bonbons <b>au caramel</b> dans chaque sachet ?', answer: '5', explain: '140 ÷ 28 = 5.' },
+    { id: 'm21', part: 'p2', type: 'text', mode: 'num', value: 64, skill: 'Pythagore', q: 'Exercice 2. Dans le triangle ABC : AB = 6,4 cm, AC = 4,8 cm et BC = 8 cm. Calcule <b>AB² + AC²</b>.', fig: 'triABC', answer: '64', explain: '6,4² + 4,8² = 40,96 + 23,04 = 64.' },
+    { id: 'm22', part: 'p2', type: 'text', mode: 'num', value: 64, skill: 'Pythagore', q: 'Calcule <b>BC²</b>.', fig: 'triABC', answer: '64', explain: '8² = 64.' },
+    { id: 'm23', part: 'p2', type: 'mcq', skill: 'Pythagore', q: 'Que peut-on conclure pour le triangle ABC ?', fig: 'triABC', options: ['Il est rectangle en A, d’après la réciproque du théorème de Pythagore', 'Il est rectangle en B, d’après le théorème de Pythagore', 'Il n’est pas rectangle, car les longueurs AB et AC sont différentes', 'Il est rectangle en C, d’après la réciproque du théorème de Thalès'], correct: 0, explain: 'BC est le plus grand côté et BC² = AB² + AC² : d’après la réciproque du théorème de Pythagore, ABC est rectangle en A (le sommet opposé à BC).' }
+  ]
+},
+// ───────────────────────── FRANÇAIS ─────────────────────────
+{
+  id: 'francais', title: 'Français', emoji: '📖', minutes: 75,
+  intro: 'Même structure que le brevet : questions sur un texte (avec grammaire et réécriture), dictée, rédaction. Le texte est la lettre du poilu Georges Gallois, étudiée en histoire (le sujet 2026 portait aussi sur la Première Guerre mondiale). La rédaction se fait sur papier.',
+  parts: [
+    { id: 'p1', title: 'Travail sur le texte', sub: 'Compréhension, grammaire, réécriture — 25 min', outOf: 10 },
+    { id: 'p2', title: 'Dictée', sub: 'Dictée à trous, lue par l’appli — 10 min', outOf: 2 },
+    { id: 'p3', title: 'Rédaction', sub: 'Plan dans l’appli, puis rédaction sur papier — 40 min', outOf: 8 }
+  ],
+  docs: {
+    lettre: { title: 'Texte — Lettre d’un poilu de Verdun', html: '<p class="bb-text">« Mes chers parents,</p><p class="bb-text">Je suis encore vivant et en bonne santé, pas même blessé, alors que tous mes camarades sont tombés morts ou blessés aux mains des Boches qui nous ont fait souffrir les milles horreurs, liquides enflammés, gaz asphyxiant, attaques. Ah ! Grand Dieu, ici seulement c’est la guerre. Je suis redescendu de première ligne* ce matin. Je ne suis qu’un bloc de boue et j’ai dû faire racler mes vêtements avec un couteau car je ne pouvais plus me traîner, la boue collant à mes pans de capote après mes jambes. J’ai eu soif, j’ai connu l’horreur de l’attente de la mort sous un tir de barrage inouï. Je tombe de fatigue, voilà dix nuits que je passe en première ligne. Je vais me coucher, au repos dans un village de l’arrière où cela cogne cependant. J’ai sommeil, je suis plein de poux, je pue la charogne des macchabées**. Je vous écrirai dès que je vais pouvoir. »</p><p class="bb-src">Lettre de Georges Gallois, 221e régiment d’infanterie, Verdun, 15 juillet 1916 (document de ton cours d’histoire).<br>* La ligne de tranchée la plus proche du front. ** Les morts.</p>' }
+  },
+  items: [
+    { id: 'f1', part: 'p1', type: 'mcq', doc: 'lettre', skill: 'Compréhension', q: 'Qui écrit cette lettre, et à qui ?', options: ['Un soldat français, à ses parents', 'Un soldat allemand, à sa femme', 'Un officier français, à son général', 'Une infirmière, à sa propre famille'], correct: 0, explain: '« Mes chers parents » : c’est un poilu, soldat français du 221e régiment d’infanterie.' },
+    { id: 'f2', part: 'p1', type: 'mcq', doc: 'lettre', skill: 'Compréhension', q: 'Où et quand la lettre est-elle écrite ?', options: ['À Verdun, le 15 juillet 1916', 'À Sarajevo, le 28 juin 1914', 'Dans la Marne, en septembre 1914', 'À Versailles, le 28 juin 1919'], correct: 0, explain: 'La signature l’indique : Verdun, 15 juillet 1916, pendant la bataille de Verdun.' },
+    { id: 'f3', part: 'p1', type: 'mcq', doc: 'lettre', skill: 'Compréhension', q: 'Qui sont les « Boches » ?', options: ['Les soldats allemands (mot péjoratif)', 'Les soldats français de première ligne', 'Les officiers qui donnent les ordres', 'Les habitants des villages de l’arrière'], correct: 0, explain: '« Boches » est un surnom méprisant donné aux Allemands par les soldats français.' },
+    { id: 'f4', part: 'p1', type: 'multi', doc: 'lettre', skill: 'Compréhension', q: 'Quelles souffrances le soldat décrit-il ? <span class="bb-hint">Plusieurs réponses</span>', options: ['La soif', 'La boue', 'Les poux', 'La fatigue', 'La neige', 'La faim'], correct: [0, 1, 2, 3], explain: '« J’ai eu soif », « un bloc de boue », « plein de poux », « je tombe de fatigue ». Ni la neige ni la faim ne sont citées dans cette lettre.' },
+    { id: 'f5', part: 'p1', type: 'mcq', doc: 'lettre', skill: 'Figures de style', q: '« Je ne suis qu’un bloc de boue » : quelle figure de style ?', options: ['Une métaphore : il s’assimile à la boue, sans mot de comparaison', 'Une comparaison : il utilise un mot comme « comme » ou « tel »', 'Une personnification : la boue agit comme une personne', 'Une énumération : il cite plusieurs éléments à la suite'], correct: 0, explain: 'Pas de « comme » : il dit qu’il EST un bloc de boue. C’est une métaphore (et une exagération qui montre son état).' },
+    { id: 'f6', part: 'p1', type: 'mcq', doc: 'lettre', skill: 'Figures de style', q: '« les milles horreurs, liquides enflammés, gaz asphyxiant, attaques » : quel procédé ?', options: ['Une énumération', 'Une comparaison', 'Une personnification', 'Une question rhétorique'], correct: 0, explain: 'Il liste plusieurs horreurs à la suite : c’est une énumération, qui montre l’accumulation des violences.' },
+    { id: 'f7', part: 'p1', type: 'self', doc: 'lettre', skill: 'Rédiger une réponse', q: 'En t’appuyant sur <b>deux expressions du texte</b>, explique ce que ressent le soldat. (3 lignes)', model: 'Le soldat est soulagé d’être encore en vie (« Je suis encore vivant ») mais il est épuisé et traumatisé : il écrit « je tombe de fatigue » et « j’ai connu l’horreur de l’attente de la mort ».', criteria: ['Je nomme au moins un sentiment (soulagement, épuisement, horreur, peur…)', 'Je cite une première expression du texte entre guillemets', 'Je cite une deuxième expression du texte entre guillemets', 'J’explique ce que montrent ces expressions'] },
+    { id: 'f8', part: 'p1', type: 'mcq', doc: 'lettre', skill: 'Classes grammaticales', q: 'Quelle est la classe grammaticale de <b>vivant</b> dans « Je suis encore vivant » ?', options: ['Adjectif', 'Verbe', 'Nom commun', 'Adverbe'], correct: 0, explain: 'On peut ajouter « très » ou le remplacer par un autre adjectif (« Je suis encore heureux ») : c’est un adjectif.' },
+    { id: 'f9', part: 'p1', type: 'mcq', doc: 'lettre', skill: 'Classes grammaticales', q: '« <b>car</b> je ne pouvais plus me traîner » : quelle est la classe de « car » ?', options: ['Conjonction de coordination', 'Préposition', 'Conjonction de subordination', 'Adverbe'], correct: 0, explain: 'Mais, ou, et, donc, or, ni, car : conjonctions de coordination.' },
+    { id: 'f10', part: 'p1', type: 'mcq', doc: 'lettre', skill: 'Classes grammaticales', q: '« des Boches <b>qui</b> nous ont fait souffrir » : quelle est la classe de « qui » ?', options: ['Pronom relatif', 'Pronom personnel', 'Déterminant', 'Conjonction de coordination'], correct: 0, explain: '« qui » remplace « les Boches » et introduit une proposition : c’est un pronom relatif.' },
+    { id: 'f11', part: 'p1', type: 'mcq', doc: 'lettre', skill: 'Temps de l’indicatif', q: 'À quel temps est le verbe dans « j’<b>ai connu</b> » ?', options: ['Passé composé', 'Plus-que-parfait', 'Passé simple', 'Imparfait'], correct: 0, explain: 'Auxiliaire « avoir » au présent + participe passé : passé composé.' },
+    { id: 'f12', part: 'p1', type: 'mcq', doc: 'lettre', skill: 'Temps de l’indicatif', q: 'À quel temps est « Je vous <b>écrirai</b> » ?', options: ['Futur simple', 'Conditionnel présent', 'Passé simple', 'Futur antérieur'], correct: 0, explain: 'Terminaison -rai sans -s : futur simple (le conditionnel serait « j’écrirais »).' },
+    { id: 'f13', part: 'p1', type: 'text', mode: 'exact', skill: 'Conjugaison', q: 'Conjugue « connaître » au <b>plus-que-parfait</b>, à la même personne : « j’… »', accepts: ['avais connu', 'j\'avais connu'], answer: 'j’avais connu', explain: 'Plus-que-parfait = auxiliaire à l’imparfait (avais) + participe passé (connu).' },
+    { id: 'f14', part: 'p1', type: 'text', mode: 'exact', skill: 'Réécriture', q: '<b>Réécriture.</b> Remplace « je » par « nous » et fais toutes les modifications nécessaires :<br>« Je suis redescendu de première ligne ce matin. »', accepts: ['nous sommes redescendus de première ligne ce matin'], answer: 'Nous sommes redescendus de première ligne ce matin.', explain: 'Avec l’auxiliaire « être », le participe passé s’accorde avec le sujet : nous → redescendu<b>s</b>.' },
+    { id: 'f15', part: 'p1', type: 'text', mode: 'exact', skill: 'Réécriture', q: '<b>Réécriture.</b> Même consigne :<br>« Je ne suis qu’un bloc de boue. »', accepts: ['nous ne sommes que des blocs de boue', 'nous ne sommes qu\'un bloc de boue'], answer: 'Nous ne sommes que des blocs de boue.', explain: '« suis » → « sommes ». Et « un bloc » devient en général « des blocs » (plusieurs personnes).' },
+    { id: 'f16', part: 'p1', type: 'text', mode: 'exact', skill: 'Réécriture', q: '<b>Réécriture.</b> Réécris au <b>présent</b> :<br>« Je ne pouvais plus me traîner. »', accepts: ['je ne peux plus me traîner'], answer: 'Je ne peux plus me traîner.', explain: '« pouvoir » au présent : je peux, tu peux, il peut.' },
+
+    { id: 'f17', part: 'p2', type: 'dictee', skill: 'Dictée', q: 'Écoute la dictée, puis complète les mots manquants.', text: 'Il [faisait] nuit noire, on n’[entendait] pas un bruit. Le temps [fraîchissait] et je me [mis] à [frissonner]. Mais était-ce la fraîcheur ? L’[inquiétude] me [gagna], la peur m’[envahit]. Je [crus] voir le canon d’un fusil [luire] dans la nuit. Je me [jetai] à plat ventre sur le sol et [pris] mon arme. Paul m’[appela], me [repéra] dans l’ombre et [vint] à ma rencontre.', src: 'Texte de ta fiche « Exercices sur les temps simples », exercice 3.', explain: 'Beaucoup de verbes au passé simple : je mis, je crus, je jetai, je pris ; il gagna, il appela, il repéra, il vint.' },
+
+    { id: 'f18', part: 'p3', type: 'mcq', skill: 'Préparer une rédaction', q: '<b>Sujet d’imagination.</b> Quelques jours plus tard, Georges Gallois écrit une nouvelle lettre à ses parents. Il raconte une journée au front et ce qu’il ressent, sans trop les inquiéter.<br><br>Quels temps vas-tu utiliser pour raconter la journée passée ?', options: ['Le passé composé et l’imparfait, comme dans une lettre', 'Le passé simple seulement, comme dans un conte', 'Le futur, puisqu’il parle de demain', 'Le conditionnel, pour parler de ce qui aurait pu arriver'], correct: 0, explain: 'Dans une lettre, on raconte au passé composé (actions) et à l’imparfait (décor, habitudes), comme Georges Gallois.' },
+    { id: 'f19', part: 'p3', type: 'multi', skill: 'Préparer une rédaction', q: 'Que doit contenir ta lettre ? <span class="bb-hint">Coche tout ce qui est attendu</span>', options: ['Une formule d’appel (« Mes chers parents »)', 'Le lieu et la date', 'Des détails concrets du front (boue, bruit, fatigue…)', 'Tes sentiments, en restant rassurant', 'Une formule de fin et une signature', 'Des dialogues avec des extraterrestres'], correct: [0, 1, 2, 3, 4], explain: 'Une vraie lettre : formule d’appel, lieu et date, récit avec des détails, sentiments, formule de fin et signature.' },
+    { id: 'f20', part: 'p3', type: 'paper', pts: 40, skill: 'Rédaction', q: 'Rédige ta lettre <b>sur papier</b> : au moins 25 lignes, en 30 minutes.', steps: ['Sors une feuille et lance le chrono de 30 minutes.', 'Suis ton plan : formule d’appel, lieu et date, la journée racontée, tes sentiments, formule de fin.', 'Relis-toi 5 minutes : accords, terminaisons des verbes, ponctuation.', 'Prends ta copie en photo et envoie-la à Papa : elle sera corrigée sur 40 avec la grille du brevet.'], alt: 'Au choix, sujet de réflexion du brevet 2026 : qu’apporte au lecteur ou au spectateur la découverte d’œuvres qui se déroulent à une autre époque ? (30 lignes)', minutes: 30 }
+  ]
+},
+// ───────────────────────── HISTOIRE-GÉO-EMC ─────────────────────────
+{
+  id: 'hgemc', title: 'Histoire-géo et EMC', emoji: '🌍', minutes: 60,
+  intro: 'Même structure que le brevet : analyse de documents, développement construit (plan dans l’appli puis rédaction sur papier) et repères sur une frise, puis l’EMC. Tout porte sur la Première Guerre mondiale et l’EMC vues en classe (le sujet 2026 portait sur Vichy, pas encore étudié).',
+  parts: [
+    { id: 'p1', title: 'Exercice 1 — Analyser des documents', sub: '15 min', outOf: 5.625 },
+    { id: 'p2', title: 'Exercice 2 — Développement construit et repères', sub: '25 min', outOf: 9.375 },
+    { id: 'p3', title: 'EMC', sub: '15 min', outOf: 5 }
+  ],
+  docs: {
+    versailles: { title: 'Doc 1 — Extraits du traité de Versailles, 28 juin 1919', html: '<ul class="bb-list"><li><b>Art. 51</b> : Les territoires cédés à l’Allemagne en 1871 sont réintégrés à la France.</li><li><b>Art. 119</b> : L’Allemagne renonce, en faveur des principales puissances alliées, à tous ses droits sur ses possessions d’outre-mer.</li><li><b>Art. 160, 173</b> : L’armée allemande ne pourra dépasser 100 000 hommes. Tout service militaire est aboli.</li><li><b>Art. 171</b> : La fabrication et l’importation de tanks lui sont interdites.</li><li><b>Art. 198</b> : Les forces militaires allemandes ne devront comprendre aucune aviation.</li><li><b>Art. 231</b> : L’Allemagne reconnaît qu’elle et ses alliés sont responsables de toutes les pertes et dommages subis par les Alliés.</li><li><b>Art. 232</b> : Les gouvernements alliés exigent que soient réparés tous les dommages causés à la population civile des alliés et à ses biens.</li></ul>' },
+    bulow: { title: 'Doc 2 — Un diplomate allemand juge le traité', html: '<p class="bb-text">« Jamais n’a été infligée à un peuple, avec plus de brutalité, une paix aussi accablante et aussi ignominieuse. Une paix sans négociations préalables, une paix dictée comme celle de Versailles. »</p><p class="bb-src">Von Bülow, homme politique et diplomate allemand, <i>Mémoires</i>, 1931 (documents de ta séance 6).</p>' },
+    constitution: { title: 'Doc — Constitution de la Ve République (1958)', html: '<p><b>Article 1</b> : « La France est une République indivisible, laïque, démocratique et sociale. Elle assure l’égalité devant la loi de tous les citoyens sans distinction d’origine, de race ou de religion. Elle respecte toutes les croyances. »</p><p><b>Article 3</b> : « La souveraineté nationale appartient au peuple qui l’exerce par ses représentants et par la voie du référendum. »</p>' }
+  },
+  items: [
+    { id: 'h1', part: 'p1', type: 'text', mode: 'year', value: 1919, doc: 'versailles', skill: 'Repères', q: 'En quelle année le traité de Versailles est-il signé ?', answer: '1919 (28 juin 1919)', explain: 'Le traité de Versailles est signé le 28 juin 1919, 5 ans jour pour jour après l’attentat de Sarajevo.' },
+    { id: 'h2', part: 'p1', type: 'multi', doc: 'versailles', skill: 'Prélever des informations', q: 'Relève dans le doc 1 les mesures qui <b>affaiblissent l’armée allemande</b>. <span class="bb-hint">Plusieurs réponses</span>', options: ['Armée limitée à 100 000 hommes', 'Service militaire aboli', 'Fabrication de tanks interdite', 'Aucune aviation militaire', 'Retour de l’Alsace-Moselle à la France', 'Perte de toutes les colonies'], correct: [0, 1, 2, 3], explain: 'Articles 160, 173, 171 et 198. Les articles 51 et 119 enlèvent des territoires, mais ne touchent pas l’armée.' },
+    { id: 'h3', part: 'p1', type: 'mcq', doc: 'versailles', skill: 'Prélever des informations', q: 'D’après l’article 231, qui est jugé responsable des pertes et dommages de la guerre ?', options: ['L’Allemagne et ses alliés', 'Les Alliés et l’Allemagne, à parts égales', 'La Russie, sortie de la guerre en 1918', 'La Serbie, à cause de l’attentat de Sarajevo'], correct: 0, explain: 'Art. 231 : « L’Allemagne reconnaît qu’elle et ses alliés sont responsables… »' },
+    { id: 'h4', part: 'p1', type: 'self', doc: ['bulow', 'versailles'], skill: 'Expliquer un document', q: 'Explique pourquoi les Allemands appellent ce traité un « <b>diktat</b> ». Appuie-toi sur les deux documents. (3 lignes)', model: 'Les Allemands parlent de « diktat » car le traité leur a été imposé sans négociation (« une paix dictée », doc 2). Ils le jugent humiliant et très dur : par exemple, leur armée est limitée à 100 000 hommes et ils sont déclarés responsables de la guerre (art. 231, doc 1).', criteria: ['Je dis que le traité a été imposé, sans négociation (« une paix dictée »)', 'Je dis que les Allemands le jugent humiliant ou injuste', 'Je donne un exemple de mesure dure tiré du doc 1', 'J’écris des phrases complètes'] },
+
+    { id: 'h5', part: 'p2', type: 'mcq', skill: 'Méthode du développement construit', q: '<b>Sujet</b> : « Montrez que la Première Guerre mondiale est une guerre totale qui mobilise toute la société. »<br><br>Partie 1 — <b>les soldats</b>. Quel exemple précis choisir ?', options: ['Verdun, février-décembre 1916 : environ 300 000 morts', 'Le traité de Versailles, signé le 28 juin 1919', 'La révolution de février 1917 à Petrograd', 'L’attentat de Sarajevo, le 28 juin 1914'], correct: 0, explain: 'Verdun montre la violence de masse subie par les soldats d’une guerre industrielle.' },
+    { id: 'h6', part: 'p2', type: 'mcq', skill: 'Méthode du développement construit', q: 'Partie 2 — <b>l’économie et les femmes</b>. Quel exemple précis choisir ?', options: ['Chez Renault, la part des femmes passe de 3,8 % à 31,6 %', 'Les poilus vivent dans la boue et les poux des tranchées', 'Les Allemands appellent le traité de Versailles un « diktat »', 'Le tsar Nicolas II abdique en février 1917 en Russie'], correct: 0, explain: 'Les femmes remplacent les hommes partis au front, notamment dans les usines d’armement.' },
+    { id: 'h7', part: 'p2', type: 'mcq', skill: 'Méthode du développement construit', q: 'Partie 3 — <b>les esprits</b>. Quel exemple précis choisir ?', options: ['Propagande, censure et « bourrage de crâne »', 'Le génocide des Arméniens, à partir de 1915', 'L’entrée en guerre des États-Unis en 1917', 'Les gueules cassées, mutilés de la guerre'], correct: 0, explain: 'La mobilisation des esprits : propagande, censure, « bourrage de crâne », récits héroïques.' },
+    { id: 'h8', part: 'p2', type: 'mcq', skill: 'Méthode du développement construit', q: 'Quelle phrase d’introduction est la meilleure ?', options: ['De 1914 à 1918, la Première Guerre mondiale oppose l’Entente à la Triple Alliance. C’est une guerre totale : les États mobilisent toutes leurs ressources pour gagner.', 'La Première Guerre mondiale, c’était très dur et beaucoup de gens sont morts dans cette guerre horrible qui a duré longtemps.', 'Je vais parler de la guerre de 14-18 et de la guerre totale, puis je vais expliquer pourquoi c’était une guerre totale.', 'La guerre commence en 1939 quand l’Allemagne envahit la Pologne, et elle devient une guerre totale.'], correct: 0, explain: 'Une bonne introduction donne les dates, les acteurs et définit la notion (guerre totale) sans dire « je vais parler ».' },
+    { id: 'h9', part: 'p2', type: 'paper', pts: 18, skill: 'Développement construit', q: 'Rédige ton développement construit <b>sur papier</b> : au moins 20 lignes, en 20 minutes.', steps: ['Une phrase d’introduction (dates, acteurs, définition de la guerre totale).', 'Trois paragraphes : une idée + une explication + un exemple précis (date, lieu, chiffre). Utilise les exemples choisis juste avant.', 'Relie-les : Tout d’abord… Ensuite… Enfin…', 'Une phrase de conclusion.', 'Prends ta copie en photo et envoie-la à Papa : elle sera corrigée sur 18.'], minutes: 20 },
+    { id: 'h10', part: 'p2', type: 'text', mode: 'year', value: 1914, skill: 'Repères', q: '<b>Frise</b> — En quelle année a lieu l’<b>attentat de Sarajevo</b> ?', answer: '1914 (28 juin)', explain: '28 juin 1914 : l’archiduc François-Ferdinand est assassiné à Sarajevo.' },
+    { id: 'h11', part: 'p2', type: 'text', mode: 'year', value: 1915, skill: 'Repères', q: '<b>Frise</b> — En quelle année commence le <b>génocide des Arméniens</b> ?', answer: '1915 (avril)', explain: 'Avril 1915 : début du génocide des Arméniens par le gouvernement ottoman des Jeunes-Turcs.' },
+    { id: 'h12', part: 'p2', type: 'text', mode: 'year', value: 1916, skill: 'Repères', q: '<b>Frise</b> — En quelle année a lieu la <b>bataille de Verdun</b> ?', answer: '1916 (février-décembre)', explain: 'De février à décembre 1916.' },
+    { id: 'h13', part: 'p2', type: 'text', mode: 'year', value: 1917, skill: 'Repères', q: '<b>Frise</b> — En quelle année les <b>États-Unis</b> entrent-ils en guerre ?', answer: '1917 (avril)', explain: 'Avril 1917, l’année des deux révolutions russes.' },
+    { id: 'h14', part: 'p2', type: 'text', mode: 'year', value: 1917, skill: 'Repères', q: '<b>Frise</b> — En quelle année les <b>bolcheviks</b> prennent-ils le pouvoir en Russie ?', answer: '1917 (octobre)', explain: 'Octobre 1917 : Lénine et les bolcheviks renversent le gouvernement provisoire.' },
+    { id: 'h15', part: 'p2', type: 'text', mode: 'year', value: 1918, skill: 'Repères', q: '<b>Frise</b> — En quelle année est signé l’<b>armistice</b> ?', answer: '1918 (11 novembre)', explain: '11 novembre 1918 : fin des combats.' },
+
+    { id: 'e1', part: 'p3', type: 'mcq', doc: 'constitution', skill: 'EMC', q: 'D’après l’article 3, à qui appartient la souveraineté nationale ?', options: ['Au peuple, par ses représentants et par le référendum', 'Au Président de la République, élu pour cinq ans', 'Au Gouvernement, dirigé par le Premier ministre', 'Au Conseil constitutionnel, qui contrôle les lois'], correct: 0, explain: 'Art. 3 : « La souveraineté nationale appartient au peuple… »' },
+    { id: 'e2', part: 'p3', type: 'multi', doc: 'constitution', skill: 'EMC', q: 'Quels principes de la République l’article 1 cite-t-il ? <span class="bb-hint">Plusieurs réponses</span>', options: ['Indivisible', 'Laïque', 'Démocratique', 'Sociale', 'Fédérale', 'Monarchique'], correct: [0, 1, 2, 3], explain: '« Une République indivisible, laïque, démocratique et sociale. »' },
+    { id: 'e3', part: 'p3', type: 'self', skill: 'EMC — argumenter', q: 'Mehdi, 13 ans, demande : « <b>Organiser des élections suffit-il pour être une démocratie ?</b> » Réponds-lui en 5 lignes, avec deux arguments et un exemple.', model: 'Non, organiser des élections ne suffit pas. D’abord, les élections doivent être libres et pluralistes : plusieurs partis, un vote secret. Ensuite, une démocratie garantit la liberté d’expression et de la presse, et sépare les pouvoirs (législatif, exécutif, judiciaire). Par exemple, le Royaume-Uni est une démocratie, alors que la Russie organise des élections sans en être une.', criteria: ['Je réponds clairement : non, des élections ne suffisent pas', 'Argument : les élections doivent être libres et pluralistes', 'Argument : la liberté d’expression et de la presse', 'Argument : la séparation des pouvoirs ou le respect des droits et libertés', 'Je donne un exemple de pays (Royaume-Uni, Russie, Arabie Saoudite)'] },
+    { id: 'e4', part: 'p3', type: 'mcq', skill: 'EMC', q: 'Quel engagement citoyen un collégien peut-il avoir dès maintenant ?', options: ['Être délégué de classe', 'Voter à l’élection présidentielle', 'Être élu député', 'Siéger au Conseil constitutionnel'], correct: 0, explain: 'On vote à partir de 18 ans, mais un collégien peut s’engager : délégué de classe, éco-délégué, association…' }
+  ]
+},
+// ───────────────────────── SCIENCES ─────────────────────────
+{
+  id: 'sciences', title: 'Sciences', emoji: '🔬', minutes: 40,
+  intro: 'Sujet officiel du brevet 2026 (métropole), physique-chimie et SVT. La question sur la composition de l’ion chlorure est retirée : les ions ne sont pas encore au programme vu. Tout se trouve dans les documents : lis-les bien.',
+  parts: [
+    { id: 'p1', title: 'Physique-chimie — Les flotteurs qui observent les océans', sub: '20 min', outOf: 10 },
+    { id: 'p2', title: 'SVT — Pluies et inondations dans le sud de la France', sub: '20 min', outOf: 10 }
+  ],
+  docs: {
+    flotteurs: { title: 'Document — Les flotteurs profileurs', html: '<p>Des robots appelés flotteurs profileurs plongent et remontent dans l’océan pour l’observer. Leurs capteurs mesurent notamment <b>la température, la pression, la salinité, le pH et la quantité de dioxygène dissous</b>.</p><p>La salinité est la quantité de sels dissous dans un liquide. Dans l’eau de mer, elle correspond surtout aux ions chlorure et aux ions sodium.</p>' },
+    conduction: { title: 'Document — Expériences de conduction', html: '<div class="bb-scroll"><table class="bb-table"><tr><th>Exp.</th><th>Solution testée</th><th>Ce qu’elle contient</th><th>Observation</th></tr><tr><td>A</td><td>Eau pure</td><td>Molécules d’eau</td><td>La lampe ne brille pas</td></tr><tr><td>B</td><td>50 g de sel dans 1 L d’eau</td><td>Molécules d’eau, ions chlorure et ions sodium</td><td>La lampe brille un peu</td></tr><tr><td>C</td><td>100 g de sel dans 1 L d’eau</td><td>Molécules d’eau, ions chlorure et ions sodium</td><td>La lampe brille beaucoup</td></tr><tr><td>D</td><td>100 g de sucre dans 1 L d’eau</td><td>Molécules d’eau et molécules de sucre</td><td>La lampe ne brille pas</td></tr></table></div>' },
+    satellite: { title: 'Document — Le transfert des données', html: '<p>Le flotteur envoie ses mesures à un satellite, uniquement quand le satellite passe <b>à la verticale</b> du flotteur.</p><p>Le satellite parcourt environ <b>45 000 km</b> pour faire le tour de la Terre, à une vitesse constante de <b>7,5 km/s</b>.</p>' },
+    cassis: { title: 'Introduction et document 1', html: '<p><b>Introduction</b> : le 21 septembre 2025, à Cassis (Bouches-du-Rhône), plus d’un mètre d’eau a dévalé les rues du centre-ville après des pluies violentes. Ces pluies sont de plus en plus fortes et fréquentes chaque automne. <span class="bb-src">(d’après <i>La Provence</i>, 22/09/2025)</span></p><p><b>Document 1 — Météo et climat</b> (d’après Météo-France) : la <b>météo</b> décrit le temps qu’il fait à un endroit précis, sur une courte durée (heures, jours). Le <b>climat</b> décrit les conditions moyennes d’une région sur une longue durée (plusieurs décennies). Une décennie correspond à 10 ans.</p>' },
+    episode: { title: 'Documents 2A, 2B et 3', html: '<p><b>Doc 2A — Un épisode méditerranéen</b> (surtout de septembre à novembre, quand la mer est encore chaude) :</p><ol class="bb-list"><li>L’eau de mer s’évapore.</li><li>L’air chaud se charge de vapeur d’eau et remonte.</li><li>Au niveau des reliefs, au contact de l’air froid, la vapeur se condense en nuages : pluies violentes.</li><li>Le niveau des cours d’eau monte brutalement.</li></ol><p><b>Doc 2B — Une modélisation</b>. Hypothèse : « plus la mer est chaude, plus il y a d’évaporation ». Un cristallisoir d’eau salée est chauffé (de 15 °C à 45 °C). Au-dessus, un film plastique refroidi par des glaçons. L’eau qui se condense coule dans un bécher. <i>Résultat : plus l’eau salée est chaude, plus le volume d’eau recueilli dans le bécher est grand.</i></p><p><b>Doc 3</b> : le réchauffement climatique fait augmenter la température de l’eau de mer et de l’air. Plus l’air est chaud, plus il peut contenir de vapeur d’eau.</p>' }
+  },
+  items: [
+    { id: 's1', part: 'p1', type: 'multi', min: 2, doc: 'flotteurs', skill: 'Prélever une information', q: 'Cite <b>deux grandeurs</b> que les capteurs des flotteurs peuvent mesurer. <span class="bb-hint">Coche-en au moins deux</span>', options: ['La température', 'La pression', 'La salinité', 'La vitesse du vent', 'La couleur de l’eau', 'La masse du flotteur'], correct: [0, 1, 2], explain: 'Le document cite la température, la pression, la salinité, le pH et le dioxygène dissous.' },
+    { id: 's2', part: 'p1', type: 'self', doc: 'conduction', skill: 'Expliquer avec des observations', q: 'À partir des observations, explique si ce sont les <b>ions</b> ou les <b>molécules</b> qui permettent le passage du courant. (2 lignes)', model: 'Ce sont les ions. Avec seulement des molécules (eau pure en A, eau sucrée en D), la lampe ne brille pas. Avec des ions (eau salée en B et C), la lampe brille, et plus il y a de sel, plus elle brille.', criteria: ['Je conclus : ce sont les ions qui permettent le passage du courant', 'J’utilise A ou D : avec seulement des molécules, la lampe ne brille pas', 'J’utilise B ou C : avec des ions, la lampe brille'] },
+    { id: 's3', part: 'p1', type: 'text', mode: 'fact', skill: 'Vocabulaire', q: 'Donne le nom de l’appareil qui mesure l’<b>intensité</b> du courant électrique en ampère.', accepts: ['ampèremètre', 'un ampèremètre', 'l\'ampèremètre'], answer: 'Un ampèremètre (branché en série)', explain: 'L’ampèremètre mesure l’intensité en ampères (A). Le voltmètre, lui, mesure la tension.' },
+    { id: 's4', part: 'p1', type: 'text', mode: 'num', value: 6000, doc: 'satellite', skill: 'Calcul (vitesse)', q: 'Calcule la durée, en secondes, que met le satellite pour faire le tour de la Terre.', answer: '6 000 s', explain: 't = d ÷ v = 45 000 ÷ 7,5 = 6 000 s. Le satellite repasse au-dessus du flotteur toutes les 6 000 s : un seul transfert toutes les 6 000 s.' },
+    { id: 's5', part: 'p1', type: 'mcq', doc: 'satellite', skill: 'Calcul (vitesse)', q: 'Quelle formule as-tu utilisée ?', options: ['t = d ÷ v', 't = d × v', 't = v ÷ d', 't = d + v'], correct: 0, explain: 'v = d ÷ t, donc t = d ÷ v.' },
+    { id: 's6', part: 'p1', type: 'self', doc: 'satellite', skill: 'Expliquer', q: 'Explique l’<b>avantage</b> d’utiliser plusieurs satellites.', model: 'Avec un seul satellite, le flotteur ne peut envoyer ses mesures qu’une fois toutes les 6 000 s. Avec plusieurs satellites, il y en a plus souvent un à la verticale du flotteur : les données sont envoyées plus souvent.', criteria: ['Un seul satellite ne passe au-dessus du flotteur qu’une fois toutes les 6 000 s', 'Avec plusieurs satellites, les transferts sont plus fréquents'] },
+
+    { id: 'v1', part: 'p2', type: 'mcq', doc: 'cassis', skill: 'Météo et climat', q: 'L’épisode du 21 septembre 2025 relève-t-il de la météo ou du climat ?', options: ['De la météo : un événement à un endroit précis, sur une courte durée', 'Du climat : un événement qui ne dure qu’une seule journée', 'De la météo : un phénomène moyen mesuré sur trente ans', 'Du climat : un événement qui touche une seule ville'], correct: 0, explain: 'Un orage à Cassis un jour donné = la météo. Le climat, ce sont des moyennes sur des décennies.' },
+    { id: 'v2', part: 'p2', type: 'match', doc: 'episode', skill: 'Modéliser', q: 'Associe chaque partie du <b>modèle</b> (doc 2B) à la <b>réalité</b> (doc 2A).', left: ['A. L’eau salée du cristallisoir', 'B. L’eau douce recueillie dans le bécher', 'C. Les glaçons'], right: ['la pluie tombée au sol', 'l’air froid', 'la mer'], correct: [2, 0, 1], explain: 'A → la mer ; B → la pluie ; C → l’air froid.' },
+    { id: 'v3', part: 'p2', type: 'mcq', doc: 'episode', skill: 'Valider une hypothèse', q: 'D’après le résultat du doc 2B, l’hypothèse « plus la mer est chaude, plus il y a d’évaporation » est-elle validée ?', options: ['Oui : plus l’eau est chaude, plus on recueille d’eau', 'Non : le volume recueilli reste toujours le même', 'Non : plus l’eau est chaude, moins on recueille d’eau', 'On ne peut pas savoir sans mesurer la salinité'], correct: 0, explain: 'Plus d’eau recueillie = plus d’évaporation : l’hypothèse est validée.' },
+    { id: 'v4', part: 'p2', type: 'self', doc: ['episode'], skill: 'Expliquer avec plusieurs documents', q: 'En utilisant les documents 2A, 2B et 3, montre que le réchauffement climatique peut augmenter les pluies des épisodes méditerranéens et favoriser les inondations. (3 lignes)', model: 'Le réchauffement climatique augmente la température de la mer (doc 3). Une mer plus chaude s’évapore davantage (doc 2B), et un air plus chaud contient plus de vapeur d’eau (doc 3). Cette vapeur se condense au contact des reliefs et de l’air froid : les pluies sont plus fortes et les cours d’eau montent brutalement, ce qui provoque des inondations (doc 2A).', criteria: ['Le réchauffement augmente la température de la mer (doc 3)', 'Une mer plus chaude donne plus d’évaporation (doc 2B)', 'Un air plus chaud contient plus de vapeur d’eau (doc 3)', 'Plus de vapeur → pluies plus fortes → cours d’eau qui montent, inondations (doc 2A)'] }
+  ]
+}
+];
+
+// ── BREVET BLANC : moteur ───────────────────────────────────
+const BB_KEY = 'brevetBlanc1';
+let bbTimerId = null;
+let bbView = { name: 'home', ep: null, idx: 0 };
+
+function bbLoad() {
+  try { const d = JSON.parse(localStorage.getItem(BB_KEY) || '{}'); d.ep = d.ep || {}; return d; }
+  catch (e) { return { ep: {} }; }
+}
+function bbSave(d) { try { localStorage.setItem(BB_KEY, JSON.stringify(d)); } catch (e) {} }
+function bbEp(id) { return BB_EPREUVES.find(e => e.id === id); }
+function bbRec(d, id) {
+  if (!d.ep[id]) d.ep[id] = { status: 'new', idx: 0, answers: {}, self: {}, paper: {}, startedAt: null, endedAt: null };
+  return d.ep[id];
+}
+function bbMinutes(ep, d) { return Math.round(ep.minutes * ((d || bbLoad()).tiers ? 4 / 3 : 1)); }
+function bbEsc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+// ── Correction tolérante ──
+function bbNorm(s) {
+  return String(s || '').toLowerCase().normalize('NFC').replace(/[’`]/g, "'").replace(/[−–—]/g, '-')
+    .replace(/\s+/g, ' ').trim().replace(/[.!;]+$/, '').replace(/\s+([,?:])/g, '$1').trim();
+}
+function bbDeacc(s) { return bbNorm(s).normalize('NFD').replace(/[̀-ͯ]/g, ''); }
+function bbLev(a, b) {
+  if (a === b) return 0;
+  const m = a.length, n = b.length; if (!m) return n; if (!n) return m;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+function bbLastNumber(s) {
+  const t = String(s || '').replace(/[−–]/g, '-').replace(/(\d)\s+(?=\d)/g, '$1');
+  const all = t.match(/-?\d+(?:[.,]\d+)?/g);
+  if (!all) return null;
+  return parseFloat(all[all.length - 1].replace(',', '.'));
+}
+function bbFactors(s) {
+  let t = bbNorm(s); if (t.includes('=')) t = t.split('=').pop();
+  t = t.replace(/\s/g, '').replace(/²/g, '^2').replace(/³/g, '^3').replace(/⁴/g, '^4');
+  const map = {};
+  for (const tok of t.split(/[x×*·.]/)) {
+    const m = tok.match(/^(\d+)(?:\^(\d+))?$/);
+    if (!m) return null;
+    map[m[1]] = (map[m[1]] || 0) + (m[2] ? parseInt(m[2], 10) : 1);
+  }
+  return map;
+}
+// Renvoie { pts, max, status, note }
+function bbScoreItem(item, rec) {
+  const a = rec.answers[item.id];
+  if (item.type === 'mcq') {
+    const max = item.pts || 1;
+    if (a == null) return { pts: 0, max, status: 'empty' };
+    return a === item.correct ? { pts: max, max, status: 'ok' } : { pts: 0, max, status: 'ko' };
+  }
+  if (item.type === 'multi') {
+    const max = item.pts || 1, sel = a || [];
+    if (!sel.length) return { pts: 0, max, status: 'empty' };
+    const good = sel.filter(i => item.correct.includes(i)).length, bad = sel.length - good;
+    if (item.min) return (bad === 0 && good >= item.min) ? { pts: max, max, status: 'ok' } : { pts: 0, max, status: 'ko' };
+    const r = Math.max(0, (good - bad) / item.correct.length);
+    return { pts: r * max, max, status: r === 1 ? 'ok' : r > 0 ? 'half' : 'ko' };
+  }
+  if (item.type === 'text') {
+    const max = item.pts || 1;
+    if (a == null || String(a).trim() === '') return { pts: 0, max, status: 'empty' };
+    if (item.mode === 'num') { const x = bbLastNumber(a); return (x !== null && Math.abs(x - item.value) < 1e-6) ? { pts: max, max, status: 'ok' } : { pts: 0, max, status: 'ko' }; }
+    if (item.mode === 'year') { const ys = String(a).match(/\d{4}/g) || []; return ys.map(Number).includes(item.value) ? { pts: max, max, status: 'ok' } : { pts: 0, max, status: 'ko' }; }
+    if (item.mode === 'factors') {
+      const f = bbFactors(a), t = item.target;
+      const ok = f && Object.keys(t).length === Object.keys(f).length && Object.keys(t).every(k => f[k] === t[k]);
+      return ok ? { pts: max, max, status: 'ok' } : { pts: 0, max, status: 'ko' };
+    }
+    if (item.mode === 'expr') { const s = bbNorm(a).replace(/\s/g, ''); return item.accepts.some(x => bbNorm(x).replace(/\s/g, '') === s) ? { pts: max, max, status: 'ok' } : { pts: 0, max, status: 'ko' }; }
+    const s = bbNorm(a), sd = bbDeacc(a);
+    if (item.accepts.some(x => bbNorm(x) === s)) return { pts: max, max, status: 'ok' };
+    if (item.mode === 'fact') {
+      const near = item.accepts.some(x => { const xd = bbDeacc(x); return xd === sd || bbLev(xd, sd) <= (xd.length >= 8 ? 2 : 1); });
+      return near ? { pts: max, max, status: 'ok', note: 'Bonne réponse. Orthographe : ' + item.accepts[0] } : { pts: 0, max, status: 'ko' };
+    }
+    // exact : accents ou une seule lettre fausse = la moitié des points
+    const near = item.accepts.some(x => { const xd = bbDeacc(x); return xd === sd || bbLev(bbNorm(x), s) <= 1; });
+    return near ? { pts: max / 2, max, status: 'half', note: 'Presque : regarde bien l’orthographe et les accents.' } : { pts: 0, max, status: 'ko' };
+  }
+  if (item.type === 'dictee') {
+    const words = bbDicteeWords(item), ans = a || [];
+    let pts = 0, filled = 0;
+    words.forEach((w, i) => {
+      const v = ans[i] || ''; if (v.trim()) filled++;
+      if (bbNorm(v) === bbNorm(w)) pts += 1;
+      else if (v.trim() && (bbDeacc(v) === bbDeacc(w) || bbLev(bbNorm(v), bbNorm(w)) <= 1)) pts += 0.5;
+    });
+    const max = words.length;
+    if (!filled) return { pts: 0, max, status: 'empty' };
+    return { pts, max, status: pts === max ? 'ok' : pts >= max / 2 ? 'half' : 'ko' };
+  }
+  if (item.type === 'match') {
+    const max = item.left.length, sel = a || [];
+    if (!sel.some(v => v != null && v !== '')) return { pts: 0, max, status: 'empty' };
+    const pts = item.correct.filter((c, i) => Number(sel[i]) === c && sel[i] !== '' && sel[i] != null).length;
+    return { pts, max, status: pts === max ? 'ok' : pts > 0 ? 'half' : 'ko' };
+  }
+  if (item.type === 'self') {
+    const max = item.criteria.length, ticks = rec.self[item.id];
+    if (!ticks) return { pts: 0, max, status: 'pending' };
+    const pts = ticks.filter(Boolean).length;
+    return { pts, max, status: pts === max ? 'ok' : pts > 0 ? 'half' : 'ko' };
+  }
+  if (item.type === 'paper') {
+    const max = item.pts, v = rec.paper[item.id];
+    if (v == null || v === '') return { pts: 0, max, status: 'pending' };
+    const pts = Math.max(0, Math.min(max, Number(v)));
+    return { pts, max, status: pts >= max * 0.75 ? 'ok' : pts >= max / 2 ? 'half' : 'ko' };
+  }
+  return { pts: 0, max: 0, status: 'empty' };
+}
+function bbDicteeWords(item) { return (item.text.match(/\[([^\]]+)\]/g) || []).map(w => w.slice(1, -1)); }
+
+function bbResult(ep, rec) {
+  let num = 0, den = 0, pending = false;
+  const parts = ep.parts.map(p => {
+    let pts = 0, max = 0, pendMax = 0;
+    ep.items.filter(it => it.part === p.id).forEach(it => {
+      const r = bbScoreItem(it, rec);
+      if (r.status === 'pending') { pending = true; pendMax += r.max; return; }
+      pts += r.pts; max += r.max;
+    });
+    // Une copie papier qui pèse lourd dans la partie et n'est pas encore notée : la partie attend sa note
+    const waiting = pendMax > 0 && pendMax >= (max + pendMax) / 2;
+    const sc = (max && !waiting) ? pts / max : null;
+    if (sc !== null) { num += sc * p.outOf; den += p.outOf; }
+    return { part: p, pts, max, ratio: sc };
+  });
+  const note = den ? Math.round(num / den * 20 * 10) / 10 : null;
+  const weak = {};
+  ep.items.forEach(it => {
+    const r = bbScoreItem(it, rec);
+    if (r.status === 'pending') return;
+    if (r.pts < r.max) weak[it.skill] = (weak[it.skill] || 0) + (r.max - r.pts) / r.max;
+  });
+  const weakList = Object.entries(weak).sort((x, y) => y[1] - x[1]).map(x => x[0]);
+  return { note, pending, parts, weak: weakList };
+}
+function bbFmt(n) { return n == null ? '–' : String(n).replace('.', ','); }
+
+// ── Navigation ──
+function showBrevet() {
+  stopSpeech();
+  state.subject = null; state.chapter = null; state.activity = null;
+  state.inBrevet = true;
+  showScreen('screenBrevet');
+  if (typeof setBottomNavActive === 'function') setBottomNavActive('bnBrevet');
+  bbGo({ name: 'home' });
+}
+function bbGo(v) {
+  bbView = Object.assign({ ep: null, idx: 0 }, v);
+  if (bbTimerId) { clearInterval(bbTimerId); bbTimerId = null; }
+  if (window.speechSynthesis) window.speechSynthesis.cancel();
+  const ep = bbView.ep ? bbEp(bbView.ep) : null;
+  updateHeader(ep ? ep.emoji + ' ' + ep.title : '🎓 Brevet blanc n°1', true);
+  const box = document.getElementById('bbContent');
+  if (bbView.name === 'home') box.innerHTML = bbHomeHTML();
+  else if (bbView.name === 'intro') box.innerHTML = bbIntroHTML(ep);
+  else if (bbView.name === 'item') { box.innerHTML = bbItemHTML(ep, bbView.idx); bbStartTimer(ep); }
+  else if (bbView.name === 'review') box.innerHTML = bbReviewHTML(ep, bbView.idx);
+  else if (bbView.name === 'results') box.innerHTML = bbResultsHTML(ep);
+  window.scrollTo(0, 0);
+}
+function bbBack() {
+  const v = bbView;
+  if (v.name === 'home') { state.inBrevet = false; showSubjects(); return; }
+  if (v.name === 'item') { bbSaveCurrent(); bbGo({ name: 'home' }); return; }
+  bbGo({ name: 'home' });
+}
+
+// ── Accueil ──
+function bbHomeHTML() {
+  const d = bbLoad();
+  let notes = [], allPending = [];
+  const cards = BB_EPREUVES.map(ep => {
+    const rec = d.ep[ep.id];
+    let status = '<span class="bb-tag">À faire</span>', btn = 'Commencer', act = `bbGo({name:'intro',ep:'${ep.id}'})`;
+    if (rec && rec.status === 'running') { status = `<span class="bb-tag run">En cours · question ${rec.idx + 1}/${ep.items.length}</span>`; btn = 'Reprendre'; act = `bbGo({name:'item',ep:'${ep.id}',idx:${rec.idx}})`; }
+    if (rec && rec.status === 'review') { status = '<span class="bb-tag run">Auto-correction à finir</span>'; btn = 'Reprendre'; act = `bbStartReview('${ep.id}')`; }
+    if (rec && rec.status === 'done') {
+      const r = bbResult(ep, rec);
+      if (r.note != null) notes.push(r.note);
+      status = `<span class="bb-note">${bbFmt(r.note)}<small>/20</small></span>${r.pending ? '<span class="bb-tag">provisoire</span>' : ''}`;
+      btn = 'Voir la correction'; act = `bbGo({name:'results',ep:'${ep.id}'})`;
+      ep.items.filter(it => it.type === 'paper' && bbScoreItem(it, rec).status === 'pending').forEach(it => allPending.push({ ep, it }));
+    }
+    return `<div class="bb-card"><div class="bb-card-top"><span class="bb-emoji">${ep.emoji}</span><div class="bb-card-title"><b>${ep.title}</b><small>${bbMinutes(ep, d)} min · ${ep.items.length} questions</small></div><div class="bb-card-status">${status}</div></div><button class="btn btn-accent bb-wide" onclick="${act}">${btn}</button></div>`;
+  }).join('');
+  const avg = notes.length === BB_EPREUVES.length ? Math.round(notes.reduce((x, y) => x + y, 0) / notes.length * 10) / 10 : null;
+  const pendHTML = allPending.length ? `<div class="bb-box"><h3>📸 Copies papier à noter</h3><p class="bb-muted">Après correction de la photo, entre la note ici.</p>${allPending.map(p => `<div class="bb-paper-row"><span>${p.ep.emoji} ${bbStrip(p.it.q).slice(0, 60)}…</span><span><input type="number" inputmode="decimal" min="0" max="${p.it.pts}" step="0.5" id="bbp_${p.ep.id}_${p.it.id}" class="bb-num"> / ${p.it.pts}</span><button class="btn btn-green" onclick="bbSetPaper('${p.ep.id}','${p.it.id}')">OK</button></div>`).join('')}</div>` : '';
+  return `<div class="bb-home">
+    <p class="bb-lead">4 épreuves courtes, une par jour, sur le modèle du brevet 2026. Pas de correction pendant l’épreuve, comme le jour J : tout est corrigé à la fin.</p>
+    ${avg != null ? `<div class="bb-box bb-center"><div class="bb-muted">Moyenne des 4 épreuves écrites</div><div class="bb-big">${bbFmt(avg)}<small>/20</small></div><div class="bb-muted">Le contrôle continu (40 %) et l’oral ne sont pas comptés ici.</div></div>` : ''}
+    ${cards}
+    ${pendHTML}
+    <label class="bb-toggle"><input type="checkbox" ${bbLoad().tiers ? 'checked' : ''} onchange="bbSetTiers(this.checked)"> Tiers-temps (+ un tiers du temps sur chaque épreuve)</label>
+  </div>`;
+}
+function bbStrip(h) { return String(h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim(); }
+function bbSetTiers(v) { const d = bbLoad(); d.tiers = !!v; bbSave(d); bbGo({ name: 'home' }); }
+function bbSetPaper(epId, itId) {
+  const el = document.getElementById('bbp_' + epId + '_' + itId); if (!el || el.value === '') return;
+  const d = bbLoad(), rec = bbRec(d, epId); rec.paper[itId] = Number(String(el.value).replace(',', '.')); bbSave(d);
+  showToast('Note enregistrée'); bbGo({ name: bbView.name, ep: bbView.ep });
+}
+
+// ── Intro ──
+function bbIntroHTML(ep) {
+  const d = bbLoad();
+  return `<div class="bb-box"><h2>${ep.emoji} ${ep.title}</h2><p>${ep.intro}</p>
+    <ul class="bb-parts">${ep.parts.map(p => `<li><b>${p.title}</b><br><span class="bb-muted">${p.sub}</span></li>`).join('')}</ul>
+    <p class="bb-muted">Durée conseillée : <b>${bbMinutes(ep, d)} min</b>${d.tiers ? ' (tiers-temps compris)' : ''}. Si le temps est dépassé, tu peux finir : ce sera juste noté.</p>
+    <p class="bb-muted">Prépare une feuille, un crayon${ep.id === 'maths' ? ' et ta calculatrice (seulement pour la partie 2)' : ''}.</p>
+    <button class="btn btn-accent bb-wide" onclick="bbBegin('${ep.id}')">C’est parti</button></div>`;
+}
+function bbBegin(epId) {
+  const d = bbLoad(), rec = bbRec(d, epId);
+  if (rec.status === 'done') { d.ep[epId] = null; delete d.ep[epId]; }
+  const r = bbRec(d, epId); r.status = 'running'; r.idx = 0; r.startedAt = Date.now(); bbSave(d);
+  bbGo({ name: 'item', ep: epId, idx: 0 });
+}
+
+// ── Chrono ──
+function bbStartTimer(ep) {
+  const el = document.getElementById('bbTimer'); if (!el) return;
+  const d = bbLoad(), rec = d.ep[ep.id]; if (!rec || !rec.startedAt) return;
+  const total = bbMinutes(ep, d) * 60;
+  const tick = () => {
+    const left = total - Math.floor((Date.now() - rec.startedAt) / 1000);
+    const a = Math.abs(left), txt = Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0');
+    el.textContent = left >= 0 ? '⏱ ' + txt : '⏱ +' + txt + ' (temps dépassé)';
+    el.classList.toggle('over', left < 0);
+  };
+  tick(); bbTimerId = setInterval(tick, 1000);
+}
+
+// ── Question ──
+function bbDocsHTML(ep, item, idx) {
+  if (!item.doc) return '';
+  const ids = Array.isArray(item.doc) ? item.doc : [item.doc];
+  const prev = idx > 0 ? ep.items[idx - 1].doc : null;
+  const prevIds = prev ? (Array.isArray(prev) ? prev : [prev]) : [];
+  // Ouvert la première fois qu'on le rencontre, replié ensuite (moins de défilement)
+  return ids.map(id => { const doc = ep.docs[id], open = !prevIds.includes(id); return `<details class="bb-doc" ${open ? 'open' : ''}><summary>📄 ${doc.title}${open ? '' : ' <span class="bb-muted bb-small">(touche pour relire)</span>'}</summary><div class="bb-doc-body">${doc.html}</div></details>`; }).join('');
+}
+function bbFigHTML(item) {
+  if (!item.fig) return '';
+  return `<div class="bb-figwrap">${BB_FIG[item.fig]}${item.figCap ? `<div class="bb-muted bb-small">${item.figCap}</div>` : ''}</div>`;
+}
+function bbItemHTML(ep, idx) {
+  const d = bbLoad(), rec = bbRec(d, ep.id), item = ep.items[idx], a = rec.answers[item.id];
+  const part = ep.parts.find(p => p.id === item.part);
+  const prevPart = idx > 0 ? ep.items[idx - 1].part : null;
+  let body = '';
+  if (item.type === 'mcq') {
+    body = `<div class="bb-opts">${item.options.map((o, i) => `<button class="option-btn ${a === i ? 'bb-sel' : ''}" onclick="bbPick(${i})"><span class="option-letter">${'ABCD'[i]}</span>${o}</button>`).join('')}</div>`;
+  } else if (item.type === 'multi') {
+    const sel = a || [];
+    body = `<div class="bb-opts">${item.options.map((o, i) => `<button class="option-btn ${sel.includes(i) ? 'bb-sel' : ''}" onclick="bbToggle(${i})"><span class="option-letter">${sel.includes(i) ? '✓' : ''}</span>${o}</button>`).join('')}</div>`;
+  } else if (item.type === 'text') {
+    body = `<input id="bbInput" class="bb-input" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" value="${bbEsc(a || '')}" placeholder="Ta réponse" onkeydown="if(event.key==='Enter'){bbNext()}">`;
+  } else if (item.type === 'self') {
+    body = `<textarea id="bbInput" class="bb-area" rows="6" placeholder="Écris ta réponse ici… ou sur ta feuille">${bbEsc(a || '')}</textarea><p class="bb-muted bb-small">Tu te corrigeras toi-même à la fin de l’épreuve, avec une liste de points à vérifier.</p>`;
+  } else if (item.type === 'dictee') {
+    const ans = a || []; let k = -1;
+    const html = item.text.replace(/\[([^\]]+)\]/g, (m, w) => { k++; return `<input class="bb-blank" data-k="${k}" style="width:${Math.max(4, w.length + 1)}ch" autocomplete="off" autocapitalize="off" spellcheck="false" value="${bbEsc(ans[k] || '')}">`; });
+    const sentences = bbSentences(item);
+    body = `<div class="bb-tts"><button class="btn btn-accent" onclick="bbSpeak(-1)">🔊 Écouter toute la dictée</button><div class="bb-tts-row">${sentences.map((s, i) => `<button class="bb-chip" onclick="bbSpeak(${i})">Phrase ${i + 1}</button>`).join('')}</div></div><div class="bb-dictee">${html}</div><p class="bb-muted bb-small">${item.src}</p>`;
+  } else if (item.type === 'match') {
+    const sel = a || [];
+    body = item.left.map((l, i) => `<div class="bb-match"><span>${l}</span><select class="bb-select" data-k="${i}"><option value="">— choisir —</option>${item.right.map((r, j) => `<option value="${j}" ${String(sel[i]) === String(j) ? 'selected' : ''}>${'123'[j]}. ${r}</option>`).join('')}</select></div>`).join('');
+  } else if (item.type === 'paper') {
+    body = `<ol class="bb-steps">${item.steps.map(s => `<li>${s}</li>`).join('')}</ol>${item.alt ? `<p class="bb-muted">${item.alt}</p>` : ''}<div class="bb-center"><button class="btn btn-green" id="bbPaperBtn" onclick="bbPaperTimer(${item.minutes})">⏱ Lancer le chrono de ${item.minutes} min</button><div id="bbPaperTime" class="bb-big"></div></div><label class="bb-toggle"><input type="checkbox" id="bbPaperDone" ${a ? 'checked' : ''}> J’ai fini ma copie (photo à envoyer à Papa)</label>`;
+  }
+  const last = idx === ep.items.length - 1;
+  return `<div class="bb-timer" id="bbTimer"></div>
+    <div class="quiz-progress"><div class="quiz-progress-bar"><div class="fill" style="width:${idx / ep.items.length * 100}%"></div></div><span>${idx + 1}/${ep.items.length}</span></div>
+    ${prevPart !== item.part ? `<div class="bb-part"><b>${part.title}</b><span>${part.sub}</span></div>` : `<div class="bb-part-mini">${part.title}</div>`}
+    ${bbDocsHTML(ep, item, idx)}
+    <div class="question-card"><div class="question-text">${item.q}</div>${bbFigHTML(item)}${body}</div>
+    <div class="bb-nav">${idx > 0 ? '<button class="btn bb-ghost" onclick="bbPrev()">← Précédente</button>' : '<span></span>'}<button class="btn btn-accent" onclick="bbNext()">${last ? 'Terminer l’épreuve' : 'Suivante →'}</button></div>`;
+}
+function bbSentences(item) { return item.text.replace(/[\[\]]/g, '').split(/(?<=[.?!])\s+/).filter(Boolean); }
+function bbSpeak(i) {
+  if (!('speechSynthesis' in window)) { showToast('Lecture vocale non disponible'); return; }
+  const ep = bbEp(bbView.ep), item = ep.items[bbView.idx], ss = bbSentences(item);
+  window.speechSynthesis.cancel();
+  (i < 0 ? ss : [ss[i]]).forEach(s => { const u = new SpeechSynthesisUtterance(s); u.lang = 'fr-FR'; u.rate = 0.7; window.speechSynthesis.speak(u); });
+}
+let bbPaperId = null;
+function bbPaperTimer(min) {
+  if (bbPaperId) clearInterval(bbPaperId);
+  const end = Date.now() + min * 60000, el = document.getElementById('bbPaperTime');
+  bbPaperId = setInterval(() => {
+    const node = document.getElementById('bbPaperTime'); if (!node) { clearInterval(bbPaperId); return; }
+    const left = Math.round((end - Date.now()) / 1000), a = Math.abs(left);
+    node.textContent = (left < 0 ? '+' : '') + Math.floor(a / 60) + ':' + String(a % 60).padStart(2, '0');
+    node.classList.toggle('over', left < 0);
+  }, 1000);
+  if (el) el.textContent = min + ':00';
+}
+function bbPick(i) { const d = bbLoad(), rec = bbRec(d, bbView.ep), it = bbEp(bbView.ep).items[bbView.idx]; rec.answers[it.id] = i; bbSave(d); document.querySelectorAll('.bb-opts .option-btn').forEach((b, k) => b.classList.toggle('bb-sel', k === i)); }
+function bbToggle(i) {
+  const d = bbLoad(), rec = bbRec(d, bbView.ep), it = bbEp(bbView.ep).items[bbView.idx];
+  const sel = rec.answers[it.id] || []; const k = sel.indexOf(i); if (k >= 0) sel.splice(k, 1); else sel.push(i);
+  rec.answers[it.id] = sel; bbSave(d);
+  document.querySelectorAll('.bb-opts .option-btn').forEach((b, n) => { const on = sel.includes(n); b.classList.toggle('bb-sel', on); b.querySelector('.option-letter').textContent = on ? '✓' : ''; });
+}
+function bbSaveCurrent() {
+  if (bbView.name !== 'item') return;
+  const ep = bbEp(bbView.ep), it = ep.items[bbView.idx], d = bbLoad(), rec = bbRec(d, ep.id);
+  if (it.type === 'text' || it.type === 'self') { const el = document.getElementById('bbInput'); if (el) rec.answers[it.id] = el.value; }
+  if (it.type === 'dictee') rec.answers[it.id] = Array.from(document.querySelectorAll('.bb-blank')).map(x => x.value);
+  if (it.type === 'match') rec.answers[it.id] = Array.from(document.querySelectorAll('.bb-select')).map(x => x.value);
+  if (it.type === 'paper') { const c = document.getElementById('bbPaperDone'); if (c) rec.answers[it.id] = c.checked; }
+  rec.idx = bbView.idx; bbSave(d);
+}
+function bbPrev() { bbSaveCurrent(); bbGo({ name: 'item', ep: bbView.ep, idx: bbView.idx - 1 }); }
+function bbNext() {
+  bbSaveCurrent();
+  const ep = bbEp(bbView.ep);
+  if (bbView.idx < ep.items.length - 1) { const d = bbLoad(); d.ep[ep.id].idx = bbView.idx + 1; bbSave(d); bbGo({ name: 'item', ep: ep.id, idx: bbView.idx + 1 }); return; }
+  const d = bbLoad(), rec = d.ep[ep.id]; rec.endedAt = Date.now(); rec.status = 'review'; bbSave(d);
+  bbStartReview(ep.id);
+}
+
+// ── Auto-correction des réponses rédigées ──
+function bbStartReview(epId) {
+  const ep = bbEp(epId), selfs = ep.items.filter(it => it.type === 'self');
+  if (!selfs.length) { bbFinish(epId); return; }
+  bbGo({ name: 'review', ep: epId, idx: 0 });
+}
+function bbReviewHTML(ep, k) {
+  const selfs = ep.items.filter(it => it.type === 'self'), it = selfs[k], d = bbLoad(), rec = bbRec(d, ep.id);
+  const ticks = rec.self[it.id] || it.criteria.map(() => false);
+  return `<div class="bb-part"><b>Auto-correction ${k + 1}/${selfs.length}</b><span>Sois honnête : c’est pour savoir quoi travailler.</span></div>
+    <div class="question-card"><div class="question-text">${it.q}</div>
+    <div class="bb-label">Ta réponse</div><div class="bb-answer">${bbEsc(rec.answers[it.id] || '') || '<i>Écrite sur ta feuille</i>'}</div>
+    <div class="bb-label">Réponse attendue</div><div class="bb-model">${it.model}</div>
+    <div class="bb-label">Coche ce que ta réponse contient</div>
+    ${it.criteria.map((c, i) => `<label class="bb-crit"><input type="checkbox" data-k="${i}" ${ticks[i] ? 'checked' : ''}> ${c}</label>`).join('')}</div>
+    <div class="bb-nav"><span></span><button class="btn btn-accent" onclick="bbReviewNext(${k})">${k < selfs.length - 1 ? 'Suivante →' : 'Voir ma note'}</button></div>`;
+}
+function bbReviewNext(k) {
+  const ep = bbEp(bbView.ep), selfs = ep.items.filter(it => it.type === 'self'), it = selfs[k];
+  const d = bbLoad(), rec = bbRec(d, ep.id);
+  rec.self[it.id] = Array.from(document.querySelectorAll('.bb-crit input')).map(x => x.checked); bbSave(d);
+  if (k < selfs.length - 1) bbGo({ name: 'review', ep: ep.id, idx: k + 1 }); else bbFinish(ep.id);
+}
+function bbFinish(epId) {
+  const d = bbLoad(), rec = bbRec(d, epId); rec.status = 'done';
+  const firstTime = !rec.xp; rec.xp = true; bbSave(d);
+  if (firstTime && typeof addXP === 'function') addXP(30, 'brevet blanc');
+  bbGo({ name: 'results', ep: epId });
+}
+
+// ── Résultats ──
+function bbAnswerText(it, rec) {
+  const a = rec.answers[it.id];
+  if (it.type === 'mcq') return a == null ? '—' : it.options[a];
+  if (it.type === 'multi') return (a || []).map(i => it.options[i]).join(' · ') || '—';
+  if (it.type === 'text') return a || '—';
+  if (it.type === 'match') return it.left.map((l, i) => l.split('.')[0] + ' → ' + (a && a[i] !== '' && a[i] != null ? it.right[a[i]] : '?')).join(' · ');
+  return '';
+}
+function bbGoodText(it) {
+  if (it.type === 'mcq') return it.options[it.correct];
+  if (it.type === 'multi') return it.correct.map(i => it.options[i]).join(' · ');
+  if (it.type === 'text') return it.answer || it.accepts[0];
+  if (it.type === 'match') return it.left.map((l, i) => l.split('.')[0] + ' → ' + it.right[it.correct[i]]).join(' · ');
+  return '';
+}
+function bbResultsHTML(ep) {
+  const d = bbLoad(), rec = bbRec(d, ep.id), r = bbResult(ep, rec);
+  const mins = rec.endedAt && rec.startedAt ? Math.round((rec.endedAt - rec.startedAt) / 60000) : null;
+  const icon = { ok: '✅', half: '🟡', ko: '❌', empty: '⚪', pending: '📸' };
+  const rows = ep.items.map(it => {
+    const s = bbScoreItem(it, rec);
+    let detail = '';
+    if (it.type === 'dictee') {
+      const words = bbDicteeWords(it), ans = rec.answers[it.id] || [];
+      detail = `<div class="bb-dictee-fix">${words.map((w, i) => { const v = ans[i] || ''; const ok = bbNorm(v) === bbNorm(w); return `<span class="${ok ? 'ok' : 'ko'}">${ok ? w : `<s>${bbEsc(v) || '…'}</s> ${w}`}</span>`; }).join(' ')}</div>`;
+    } else if (it.type === 'self') {
+      detail = `<div class="bb-model">${it.model}</div>`;
+    } else if (it.type === 'paper') {
+      detail = s.status === 'pending' ? `<div class="bb-paper-row"><span>Note de la copie</span><span><input type="number" inputmode="decimal" min="0" max="${it.pts}" step="0.5" id="bbp_${ep.id}_${it.id}" class="bb-num"> / ${it.pts}</span><button class="btn btn-green" onclick="bbSetPaper('${ep.id}','${it.id}')">OK</button></div>` : `<div>Copie notée : <b>${bbFmt(rec.paper[it.id])} / ${it.pts}</b></div>`;
+    } else {
+      detail = `<div class="bb-small">Ta réponse : <b>${bbEsc(bbAnswerText(it, rec))}</b></div>${s.status !== 'ok' ? `<div class="bb-small">Bonne réponse : <b>${bbGoodText(it)}</b></div>` : ''}`;
+    }
+    return `<details class="bb-res ${s.status}"><summary><span>${icon[s.status]}</span><span class="bb-res-q">${bbStrip(it.q).slice(0, 90)}</span><span class="bb-res-pts">${bbFmt(Math.round(s.pts * 10) / 10)}/${s.max}</span></summary><div class="bb-res-body">${s.note ? `<div class="bb-small bb-warn">${s.note}</div>` : ''}${detail}${it.explain ? `<div class="bb-explain">${it.explain}</div>` : ''}</div></details>`;
+  }).join('');
+  return `<div class="bb-box bb-center"><div class="bb-muted">${ep.emoji} ${ep.title}</div><div class="bb-big">${bbFmt(r.note)}<small>/20</small></div>
+    ${r.pending ? '<div class="bb-tag">Note provisoire : copie papier pas encore notée</div>' : ''}
+    ${mins != null ? `<div class="bb-muted">Temps : ${mins} min (conseillé : ${bbMinutes(ep, d)} min)</div>` : ''}</div>
+    <div class="bb-box"><h3>Par partie</h3>${r.parts.map(p => `<div class="bb-partline"><span>${p.part.title}</span><b>${p.ratio == null ? '📸 copie à noter' : Math.round(p.ratio * 100) + ' %'}</b></div>`).join('')}</div>
+    ${r.weak.length ? `<div class="bb-box"><h3>🎯 À travailler en priorité</h3><ol class="bb-weak">${r.weak.slice(0, 5).map(w => `<li>${w}</li>`).join('')}</ol></div>` : ''}
+    <div class="bb-box"><h3>Correction détaillée</h3><p class="bb-muted bb-small">Touche une question pour voir la correction.</p>${rows}</div>
+    <div class="bb-nav"><button class="btn bb-ghost" onclick="bbGo({name:'home'})">← Brevet blanc</button><button class="btn btn-accent" onclick="bbRestart('${ep.id}', this)">Refaire l’épreuve</button></div>`;
+}
+function bbRestart(epId, btn) {
+  if (!btn.dataset.sure) { btn.dataset.sure = '1'; btn.textContent = 'Appuie encore pour confirmer'; return; }
+  bbGo({ name: 'intro', ep: epId });
 }
 
 // ── INIT ─────────────────────────────────────────────────────
