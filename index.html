@@ -904,6 +904,34 @@ body {
 .sn-world-tag { color: var(--text2); font-size: 0.85rem; margin-bottom: 10px; }
 .sn-boss .sn-world-tag { color: var(--yellow); font-weight: 700; }
 .sn-btn.sn-long { font-size: 0.92rem; }
+.sn-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 6px; }
+.sn-lvl { background: var(--card); border: 2px solid rgba(255,255,255,0.1); border-radius: 14px; padding: 10px 4px; color: var(--text); font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.sn-lvl b { font-size: 0.95rem; }
+.sn-lvl small { color: var(--text2); font-size: 0.78rem; }
+.sn-lvl-i { font-size: 1.4rem; }
+.sn-lvl.on { border-color: var(--yellow); background: color-mix(in srgb, var(--yellow) 18%, var(--card)); box-shadow: 0 0 14px rgba(253,203,110,0.25); }
+.sn-lvl.on small { color: var(--text); }
+.sn-lvl-d { font-size: 0.92rem; color: var(--text2); line-height: 1.45; margin: 4px 2px 12px; text-align: center; }
+.sn-hint { font-size: 0.88rem; color: var(--text2); text-align: center; margin: -4px 0 12px; }
+.sn-ready { color: var(--green); font-size: 0.8rem; font-weight: 700; }
+.sn-next { width: 100%; padding: 14px; border-radius: 14px; border: 2px solid var(--green); background: color-mix(in srgb, var(--green) 20%, var(--card)); color: var(--text); font: inherit; font-weight: 800; font-size: 1.02rem; cursor: pointer; margin: 8px 0; }
+.sn-lvl-tag { font-size: 0.9rem; color: var(--text2); font-weight: 600; align-self: center; }
+.sn-hole-q { display: block; font-weight: 700; margin-bottom: 8px; font-size: 1.02rem; }
+.sn-select { width: 100%; font: inherit; font-size: 1.1rem; padding: 14px 12px; border-radius: 12px; border: 2px solid var(--yellow); background: var(--card2); color: var(--text); margin-bottom: 12px; }
+.sn-holeform { display: flex; flex-direction: column; gap: 10px; }
+.sn-holeform .sn-hole-q { margin-bottom: 0; }
+.sn-hole { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.25rem; padding: 12px 6px; border: none; border-bottom: 3px dashed var(--yellow); background: var(--card2); border-radius: 10px 10px 0 0; color: var(--text); text-align: center; }
+.sn-hole:focus { outline: none; border-bottom-style: solid; }
+.sn-hole.sn-ok { border-bottom-color: var(--green); background: color-mix(in srgb, var(--green) 20%, var(--card2)); }
+.sn-hole.sn-ko { border-bottom-color: var(--red); background: color-mix(in srgb, var(--red) 18%, var(--card2)); }
+.sn-vague { min-height: 1.2em; font-size: 0.95rem; color: var(--yellow); line-height: 1.45; text-align: center; }
+.sn-row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.sn-row2 .btn { padding: 12px 6px; font-size: 0.95rem; }
+.sn-spell { text-align: center; margin-top: 8px; font-size: 1.05rem; line-height: 1.5; }
+.sn-yours { color: var(--text2); margin-top: 4px; font-size: 0.95rem; }
+#snShoot.sn-ok { background: var(--green); }
+#snShoot.sn-ko { background: var(--red); }
+#snShoot:disabled { opacity: 0.45; }
 
 /* LARGE SCREEN SIDEBAR */
 @media (min-width: 1024px) {
@@ -2321,7 +2349,7 @@ function showActivities(chIdx) {
   const acts = [{ id: 'resume', icon: '📄', name: 'Résumé', count: '1 fiche', color: subj.color }];
   if (ch.quiz && ch.quiz.length) acts.push({ id: 'quiz', icon: '🎯', name: 'Quiz', count: ch.quiz.length + ' questions', color: '#e94560' });
   if (ch.flashcards && ch.flashcards.length) acts.push({ id: 'flashcards', icon: '🃏', name: 'Flashcards', count: ch.flashcards.length + ' cartes', color: '#fdcb6e' });
-  if (ch.sniper) acts.push({ id: 'sniper', icon: '🎮', name: 'Sniper de mots', count: ch.sniper === true ? '12 mondes' : 'jeu', color: '#8e7cf0' });
+  if (ch.sniper) acts.push({ id: 'sniper', icon: '🎮', name: 'Sniper de mots', count: ch.sniper === true ? '12 mondes · 3 niveaux' : '3 niveaux', color: '#8e7cf0' });
   if (ch.mindmap) acts.push({ id: 'mindmap', icon: '🗺️', name: 'Carte mentale', count: '1 schéma', color: '#00cec9' });
   if (ch.video) acts.push({ id: 'video', icon: '▶️', name: 'Vidéo', count: '1 vidéo', color: '#a29bfe' });
   if (ch.schema) acts.push({ id: 'schema', icon: '🫀', name: 'Schéma', count: (ch.schema.points || []).length + ' éléments', color: '#e17055' });
@@ -4067,24 +4095,234 @@ GRAM_WORLDS.push(
   ['Ilian ? [[Il n\'est pas bête]], tu sais.', 'fs_lito', '« Pas bête » veut dire « intelligent » : litote.']
 ]});
 
-// ── SNIPER DE MOTS ── toute la grammaire du brevet, en mondes
+// ── SNIPER DE MOTS : niveaux 2 et 3 ──
+// Niveau 1 : 4 réponses en boutons. Niveau 2 : liste déroulante avec toute la famille de notions.
+// Niveau 3 : texte à trous, l'élève écrit la réponse ; les fautes d'orthographe proches à l'oral sont acceptées.
+
+const SN_LEVELS = {
+  1: { i: '🎯', n: 'Niveau 1', s: '4 choix', time: 60, mult: 1,
+       d: 'Un mot ou un groupe est encadré : <b>tire sur la bonne réponse</b> parmi 4.' },
+  2: { i: '📜', n: 'Niveau 2', s: 'Liste', time: 90, mult: 1.5,
+       d: 'Plus de 4 choix : <b>choisis la bonne réponse dans une liste</b> avec toutes les notions de la famille.' },
+  3: { i: '✍️', n: 'Niveau 3', s: "J'écris", time: 120, mult: 2,
+       d: '<b>Écris toi-même la réponse</b> dans le trou. Les fautes d\'orthographe ne comptent pas si ça se prononce pareil.' }
+};
+
+// Familles de notions proposées au niveau 2 (groupes = optgroup de la liste)
+const SN_FAMILIES = {
+  classes: [
+    ['Mots variables', ['nom', 'verbe', 'det', 'adj', 'pro']],
+    ['Mots invariables', ['prep', 'adv', 'cc', 'cs', 'interj', 'onomat']]
+  ],
+  fonctions: [
+    ['Autour du verbe', ['sujet', 'cod', 'coi', 'attr', 'agent', 'cess']],
+    ['Compléments circonstanciels', ['cct', 'ccl', 'ccm', 'ccc', 'ccb', 'ccmoy']],
+    ['Autour du nom', ['epi', 'cdn', 'app', 'rel']]
+  ],
+  tps: [
+    ['Indicatif', ['present', 'imparf', 'ps', 'futur', 'pc', 'pqp']],
+    ['Autres modes', ['cond', 'subj', 'imper']]
+  ]
+};
+const SN_WORLD_FAMILY = { mv: 'classes', mi: 'classes', cam: 'classes', fv: 'fonctions', ccirc: 'fonctions', gn: 'fonctions', tps: 'tps' };
+
+// Consigne du texte à trous (niveau 3)
+const SN_HOLE = {
+  mv: 'Classe grammaticale du mot encadré', mi: 'Classe grammaticale du mot encadré', cam: 'Classe grammaticale du mot encadré',
+  fv: 'Fonction du groupe encadré', ccirc: 'Fonction du groupe encadré', gn: 'Expansion du nom encadrée',
+  phr: 'Sorte de proposition', tps: 'Temps du verbe encadré', mots: 'Partie du mot encadrée',
+  types: 'Type de phrase', theatre: 'Mot du théâtre', figures: 'Figure de style'
+};
+
+// Nom complet affiché dans la correction du niveau 3
+const SN_FULL = {
+  cc: 'Conjonction de coordination', cs: 'Conjonction de subordination',
+  cod: "COD (complément d'objet direct)", coi: "COI (complément d'objet indirect)",
+  cct: 'Complément circonstanciel de temps', ccl: 'Complément circonstanciel de lieu', ccm: 'Complément circonstanciel de manière',
+  ccc: 'Complément circonstanciel de cause', ccb: 'Complément circonstanciel de but', ccmoy: 'Complément circonstanciel de moyen',
+  rel: 'Proposition relative', ind: 'Proposition indépendante', princ: 'Proposition principale',
+  srel: 'Proposition subordonnée relative', sconj: 'Proposition subordonnée conjonctive', scirc: 'Proposition subordonnée circonstancielle',
+  decl: 'Phrase déclarative', inter: 'Phrase interrogative', inj: 'Phrase injonctive', excl: 'Phrase exclamative'
+};
+
+// Réponses acceptées en plus du nom de la notion (écrites sans accents, l'orthographe est tolérée ensuite)
+const SN_SYN = {
+  nom: ['nom commun', 'nom propre'], det: ['article', 'déterminant article', 'déterminant possessif', 'déterminant démonstratif', 'déterminant indéfini'],
+  adj: ['adjectif qualificatif'], pro: ['pronom personnel', 'pronom relatif', 'pronom démonstratif', 'pronom possessif', 'pronom interrogatif', 'pronom indéfini'],
+  cc: ['conjonction de coordination', 'conjonction coordination', 'coordination', 'conj coord'],
+  cs: ['conjonction de subordination', 'conjonction subordination', 'subordination', 'conj sub', 'locution conjonctive'],
+  sujet: ['sujet du verbe', 'groupe sujet'],
+  cod: ["complément d'objet direct", 'complément objet direct', 'objet direct'],
+  coi: ["complément d'objet indirect", 'complément objet indirect', 'objet indirect'],
+  attr: ['attribut', 'ads'], agent: ["complément d'agent", 'agent'],
+  cess: ['complément essentiel de lieu', 'complément essentiel de temps', 'complément essentiel de mesure', 'complément essentiel de prix', 'complément essentiel de durée'],
+  cct: ['complément circonstanciel de temps', 'cct', 'cc temps', 'circonstanciel de temps', 'complément de temps'],
+  ccl: ['complément circonstanciel de lieu', 'ccl', 'cc lieu', 'circonstanciel de lieu', 'complément de lieu'],
+  ccm: ['complément circonstanciel de manière', 'ccm', 'cc manière', 'circonstanciel de manière', 'complément de manière'],
+  ccc: ['complément circonstanciel de cause', 'ccc', 'cc cause', 'circonstanciel de cause', 'complément de cause'],
+  ccb: ['complément circonstanciel de but', 'ccb', 'cc but', 'circonstanciel de but', 'complément de but'],
+  ccmoy: ['complément circonstanciel de moyen', 'cc moyen', 'circonstanciel de moyen', 'complément de moyen'],
+  epi: ['épithète', 'adjectif épithète', 'épithète du nom'], cdn: ['cdn', 'complément de nom'],
+  app: ['apposition', 'apposé', 'en apposition'],
+  rel: ['relative', 'subordonnée relative', 'proposition subordonnée relative'],
+  ind: ['independante'], princ: ['principale'],
+  srel: ['relative', 'subordonnée relative', 'proposition relative'],
+  sconj: ['conjonctive', 'subordonnée conjonctive', 'subordonnée complétive', 'complétive', 'conjonctive complétive'],
+  scirc: ['circonstancielle', 'subordonnée circonstancielle', 'conjonctive circonstancielle'],
+  present: ["présent de l'indicatif", 'indicatif présent'], imparf: ["imparfait de l'indicatif"],
+  ps: ["passe simple de l'indicatif"], futur: ['futur', "futur de l'indicatif"], pc: ["passe compose de l'indicatif"],
+  pqp: ['plus-que-parfait', 'pqp'], cond: ['conditionnel'], subj: ['subjonctif'], imper: ['impératif'],
+  comp: ['composé', 'nom composé'],
+  decl: ['déclarative'], inter: ['interrogative'], inj: ['injonctive', 'impérative', 'phrase impérative'], excl: ['exclamative'],
+  th_didas: ['didascalies'], th_coup: ['coup de théâtre'], th_mes: ['mise en scène'], th_drama: ['auteur dramatique', 'auteur de théâtre'],
+  fs_oxy: ['oxymoron'], fs_enum: ['énumération']
+};
+
+// Réponses trop vagues : on demande de préciser, sans pénalité
+const SN_VAGUE = [
+  [['conjonction', 'conj'], 'Précise : conjonction de <b>coordination</b> ou de <b>subordination</b> ?'],
+  [['complement circonstanciel', 'circonstanciel', 'cc'], 'Précise : CC de <b>temps</b>, de <b>lieu</b>, de <b>manière</b>, de <b>cause</b>, de <b>but</b> ou de <b>moyen</b> ?'],
+  [["complement d'objet", 'objet'], 'Précise : <b>direct</b> (COD) ou <b>indirect</b> (COI) ?'],
+  [['complement'], "Précise quel complément : d'objet direct, d'objet indirect, d'agent, du nom, circonstanciel de… ?"],
+  [['subordonnee', 'proposition subordonnee', 'proposition'], 'Précise : relative, conjonctive, circonstancielle… ?'],
+  [['passe'], 'Précise : passé <b>simple</b> ou passé <b>composé</b> ?'],
+  [['indicatif'], 'Précise le temps : présent, imparfait, passé simple, futur… ?'],
+  [['figure de style', 'figure'], 'Écris le nom de la figure de style.']
+];
+
+const SN_STOP = new Set(['c', 'cest', 'est', 'un', 'une', 'le', 'la', 'l', 'les', 'des', 'du', 'd', 'de', 'au', 'a', 'il', 'elle', 'sagit', 's', 'agit', 'mot', 'groupe', 'en', 'cela', 'ca', 'ce', 'conjugue', 'phrase']);
+
+function snNorm(s, keepStop) {
+  let t = String(s).toLowerCase().replace(/œ/g, 'oe').replace(/æ/g, 'ae').replace(/ç/g, 's')
+    .normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z]+/g, ' ').trim().split(' ').filter(Boolean);
+  if (!keepStop) while (t.length > 1 && SN_STOP.has(t[0])) t.shift();
+  return t.join('');
+}
+
+// Clé phonétique simplifiée du français (pour la dysorthographie)
+function snPhon(s) {
+  let t = s;
+  t = t.replace(/ph/g, 'f').replace(/ch(?=[rl])/g, 'k').replace(/ch/g, 'X').replace(/qu/g, 'k').replace(/q/g, 'k')
+    .replace(/gu(?=[eiy])/g, 'g').replace(/g(?=[eiy])/g, 'j').replace(/c(?=[eiy])/g, 's').replace(/c/g, 'k')
+    .replace(/x/g, 'ks').replace(/th/g, 't').replace(/h/g, '').replace(/y/g, 'i').replace(/w/g, 'v')
+    .replace(/eau/g, 'o').replace(/au/g, 'o').replace(/[ae]i/g, 'e').replace(/(er|ez|et)$/, 'e')
+    .replace(/tion/g, 'sion').replace(/([aeiou])s(?=[aeiou])/g, '$1z');
+  t = t.replace(/(.)\1+/g, '$1');
+  t = t.replace(/(aim|ain|ein|im|in|un)(?![aeiou])/g, '1').replace(/(en|em|an|am)(?![aeiou])/g, '2').replace(/(on|om)(?![aeiou])/g, '3');
+  t = t.replace(/[sx]$/, '').replace(/e$/, '').replace(/(.)\1+/g, '$1');
+  return t;
+}
+
+function snLev(a, b) {
+  if (a === b) return 0;
+  const m = a.length, n = b.length;
+  let prev = Array.from({ length: n + 1 }, (_, j) => j);
+  for (let i = 1; i <= m; i++) {
+    const cur = [i];
+    for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    prev = cur;
+  }
+  return prev[n];
+}
+function snTol(len) { return len <= 3 ? 0 : len <= 5 ? 1 : len <= 8 ? 2 : len <= 12 ? 3 : 4; }
+
+let SN_FORMS = null;
+function snForms() {
+  if (SN_FORMS) return SN_FORMS;
+  SN_FORMS = [];
+  Object.keys(GRAM_CATS).forEach(k => {
+    const list = [GRAM_CATS[k].n, SN_FULL[k] || ''].concat(SN_SYN[k] || []).filter(Boolean);
+    const seen = new Set();
+    list.forEach(f => [false, true].forEach(keep => {
+      const n = snNorm(f, keep); if (!n || seen.has(n)) return; seen.add(n);
+      SN_FORMS.push({ k, n, p: snPhon(n) });
+    }));
+  });
+  return SN_FORMS;
+}
+
+// Abréviations : acceptées seulement si elles sont exactes
+const SN_ABBR = new Set(['cod', 'coi', 'cct', 'ccl', 'ccm', 'ccc', 'ccb', 'cdn', 'ads', 'pqp', 'cc']);
+
+// Bonne écriture exacte (accents compris) : sinon on montre l'orthographe sans pénaliser
+function snWrittenRight(input, cat) {
+  const clean = x => ' ' + String(x).toLowerCase().replace(/[’'.\-]/g, ' ').replace(/\s+/g, ' ').trim() + ' ';
+  const t = clean(input);
+  const names = [GRAM_CATS[cat].n, SN_FULL[cat] || '', (SN_FULL[cat] || '').split(' (')[0]].concat(SN_SYN[cat] || []).filter(Boolean);
+  return names.some(n => t.includes(clean(n)));
+}
+
+// Résultat : {status:'ok'|'spell'|'vague'|'ko'|'empty', typed: catégorie reconnue, msg}
+function sniperMatch(input, cat) {
+  const variants = [...new Set([snNorm(input), snNorm(input, true)])].filter(Boolean);
+  if (!variants.length) return { status: 'empty' };
+  let best = null, bestCorrect = null;
+  variants.forEach(v => {
+    const vp = snPhon(v);
+    snForms().forEach(f => {
+      const exact = v === f.n;
+      if (!exact && (SN_ABBR.has(f.n) || SN_ABBR.has(v))) return;
+      const d = exact ? 0 : Math.min(snLev(v, f.n), snLev(vp, f.p) + (vp === f.p ? 0.5 : 0));
+      const L = Math.max(f.p.length, 1);
+      if (d > snTol(L) && vp !== f.p) return;
+      const r = { k: f.k, d, s: d / L, exact };
+      if (!best || r.s < best.s) best = r;
+      if (f.k === cat && (!bestCorrect || r.s < bestCorrect.s)) bestCorrect = r;
+    });
+  });
+  if (bestCorrect && (!best || bestCorrect.s <= best.s)) return { status: snWrittenRight(input, cat) ? 'ok' : 'spell', typed: cat };
+  if (!best || !best.exact) {
+    for (const [forms, msg] of SN_VAGUE) for (const v of variants) for (const f of forms) {
+      const fn = snNorm(f, true);
+      if (v === fn || (fn.length > 4 && snLev(snPhon(v), snPhon(fn)) <= 1)) return { status: 'vague', msg };
+    }
+  }
+  return best ? { status: 'ko', typed: best.k } : { status: 'ko' };
+}
+
+// Liste du niveau 2 pour une question
+function sniperFamily(cur) {
+  const fam = SN_FAMILIES[SN_WORLD_FAMILY[cur.w.id]];
+  const groups = fam ? fam.map(g => [g[0], g[1].slice()]) : [['', cur.w.cats.slice()]];
+  const sortable = !SN_WORLD_FAMILY[cur.w.id] || SN_WORLD_FAMILY[cur.w.id] !== 'tps';
+  if (sortable) groups.forEach(g => g[1].sort((a, b) => GRAM_CATS[a].n.localeCompare(GRAM_CATS[b].n, 'fr')));
+  if (!groups.some(g => g[1].includes(cur.it[1]))) groups[groups.length - 1][1].push(cur.it[1]);
+  return groups;
+}
+
+// ── SNIPER DE MOTS ── toute la grammaire du brevet, en mondes et en 3 niveaux
 const SNIPER_KEY = 'sniperData';
 let sn = null;
 
 function sniperStore() {
-  try { const d = JSON.parse(localStorage.getItem(SNIPER_KEY)) || {}; d.w = d.w || {}; return d; } catch (e) { return { w: {} }; }
+  try { const d = JSON.parse(localStorage.getItem(SNIPER_KEY)) || {}; d.w = d.w || {}; d.level = d.level || 1; return d; } catch (e) { return { w: {}, level: 1 }; }
 }
 function sniperSave(d) { try { localStorage.setItem(SNIPER_KEY, JSON.stringify(d)); } catch (e) {} }
+function sniperLevel() { return sniperStore().level; }
+function sniperSKey(id, lvl) { return lvl === 1 ? id : id + '@' + lvl; } // le niveau 1 garde les records déjà gagnés
 function sniperWorld(id) { return GRAM_WORLDS.find(w => w.id === id); }
 function sniperStars(acc) { return acc >= 95 ? 3 : acc >= 80 ? 2 : acc >= 60 ? 1 : 0; }
 function sniperStarsHTML(n) { return '<span class="sn-stars">' + '★'.repeat(n) + '<span style="opacity:.25">' + '★'.repeat(3 - n) + '</span></span>'; }
+function sniperEsc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
 
 function sniperSentenceHTML(item, revealCat) {
-  const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-  return esc(item[0]).replace(/\[\[(.+?)\]\]/, (_, w) => {
+  return sniperEsc(item[0]).replace(/\[\[(.+?)\]\]/, (_, w) => {
     const c = revealCat ? GRAM_CATS[revealCat] : null;
     return `<span class="sn-target"${c ? ` style="background:${c.c};border-color:${c.c};color:#fff"` : ''}>${w}</span>`;
   });
+}
+
+function sniperLevelBar(back) {
+  const lvl = sniperLevel();
+  const btns = [1, 2, 3].map(n => { const L = SN_LEVELS[n];
+    return `<button class="sn-lvl${n === lvl ? ' on' : ''}" onclick="sniperSetLevel(${n}, '${back}')" aria-pressed="${n === lvl}">
+      <span class="sn-lvl-i">${L.i}</span><b>${L.n}</b><small>${L.s}</small></button>`; }).join('');
+  return `<div class="sn-levels">${btns}</div><p class="sn-lvl-d">${SN_LEVELS[lvl].d}</p>`;
+}
+
+function sniperSetLevel(n, back) {
+  const d = sniperStore(); d.level = n; sniperSave(d);
+  if (back && back !== 'map') sniperWorldIntro(back); else showSniper();
 }
 
 // Carte des mondes
@@ -4093,21 +4331,25 @@ function showSniper(worldId) {
   if (worldId) return sniperWorldIntro(worldId);
   showScreen('screenSniper');
   updateHeader('🎮 Sniper de mots', true);
-  const d = sniperStore();
+  const d = sniperStore(), lvl = d.level;
   const total = GRAM_WORLDS.length;
-  const starsAll = GRAM_WORLDS.reduce((s, w) => s + sniperStars((d.w[w.id] || {}).acc || 0), 0);
+  const st = id => d.w[sniperSKey(id, lvl)] || {};
+  const starsAll = GRAM_WORLDS.reduce((s, w) => s + sniperStars(st(w.id).acc || 0), 0);
+  const ready = id => lvl < 3 && sniperStars(st(id).acc || 0) >= 2;
   const cards = GRAM_WORLDS.map((w, i) => {
-    const st = d.w[w.id] || {};
+    const s = st(w.id);
     return `<button class="sn-world" onclick="sniperWorldIntro('${w.id}')">
       <span class="sn-world-i">${w.icon}</span>
-      <span class="sn-world-t"><b>${i + 1}. ${w.title}</b><small>${w.cats.map(c => GRAM_CATS[c].n).join(' · ')}</small></span>
-      <span class="sn-world-s">${sniperStarsHTML(sniperStars(st.acc || 0))}${st.best ? `<small>${st.best} pts</small>` : ''}</span>
+      <span class="sn-world-t"><b>${i + 1}. ${w.title}</b><small>${w.cats.map(c => GRAM_CATS[c].n).join(' · ')}</small>${ready(w.id) ? `<span class="sn-ready">🚀 Prêt pour le niveau ${lvl + 1}</span>` : ''}</span>
+      <span class="sn-world-s">${sniperStarsHTML(sniperStars(s.acc || 0))}${s.best ? `<small>${s.best} pts</small>` : ''}</span>
     </button>`;
   }).join('');
-  const boss = d.w.boss || {};
+  const boss = st('boss');
   document.getElementById('sniperContent').innerHTML = `
-    <p class="sn-lead">Tout le français du brevet en <b>${total} mondes</b> : grammaire, théâtre et figures de style. Un mot ou un groupe est encadré : <b>tire sur la bonne réponse</b> !</p>
-    <div class="sn-progress">⭐ ${starsAll} / ${total * 3} étoiles</div>
+    ${sniperLevelBar('map')}
+    <p class="sn-lead">Tout le français du brevet en <b>${total} mondes</b> : grammaire, théâtre et figures de style.</p>
+    <div class="sn-progress">⭐ ${starsAll} / ${total * 3} étoiles au ${SN_LEVELS[lvl].n.toLowerCase()}</div>
+    ${lvl < 3 ? `<p class="sn-hint">Conseil : quand un monde a <b>2 étoiles</b>, passe-le au niveau ${lvl + 1}.</p>` : ''}
     ${cards}
     <button class="sn-world sn-boss-card" onclick="sniperWorldIntro('boss')">
       <span class="sn-world-i">🐉</span>
@@ -4122,14 +4364,20 @@ function sniperWorldIntro(id) {
   const isBoss = id === 'boss';
   const w = isBoss ? { id: 'boss', title: 'Boss final', icon: '🐉', intro: 'Toutes les notions mélangées, comme dans les questions de grammaire du brevet.', cats: [] } : sniperWorld(id);
   updateHeader(w.icon + ' ' + w.title, true);
-  const st = sniperStore().w[id] || {};
+  const d = sniperStore(), lvl = d.level;
+  const st = d.w[sniperSKey(id, lvl)] || {};
+  const next = lvl < 3 && sniperStars(st.acc || 0) >= 2
+    ? `<button class="sn-next" onclick="sniperSetLevel(${lvl + 1}, '${id}')">🚀 Tu as ${sniperStars(st.acc)} étoiles ici : passe au niveau ${lvl + 1} !</button>` : '';
   const legend = w.cats.map(k => { const c = GRAM_CATS[k];
     return `<div class="sn-legend" style="--c:${c.c}"><div class="sn-legend-h">${c.i} ${c.n}</div><div class="sn-legend-r">${c.r}</div></div>`; }).join('');
+  const L = SN_LEVELS[lvl];
   document.getElementById('sniperContent').innerHTML = `
     <div class="sn-intro">
+      ${sniperLevelBar(id)}
       <p class="sn-lead">${w.intro}</p>
-      ${st.best ? `<p class="sn-best">🏆 Record : <b>${st.best}</b> points · ${sniperStarsHTML(sniperStars(st.acc || 0))}</p>` : ''}
-      <button class="btn btn-accent sn-big" onclick="sniperStart('${id}','defi')">⏱️ Défi 60 secondes</button>
+      ${st.best ? `<p class="sn-best">🏆 Record au ${L.n.toLowerCase()} : <b>${st.best}</b> points · ${sniperStarsHTML(sniperStars(st.acc || 0))}</p>` : ''}
+      ${next}
+      <button class="btn btn-accent sn-big" onclick="sniperStart('${id}','defi')">⏱️ Défi ${L.time} secondes</button>
       <button class="btn sn-big sn-calm" onclick="sniperStart('${id}','calme')">🧘 Sans chrono (12 questions)</button>
       ${legend ? '<h3 class="sn-h">📌 Rappel</h3>' + legend : ''}
       <button class="btn sn-big sn-calm" onclick="showSniper()">🗺️ Tous les mondes</button>
@@ -4146,10 +4394,11 @@ function sniperPool(id) {
 function sniperStart(id, mode) {
   sniperStop();
   const pool = sniperPool(id);
+  const lvl = sniperLevel();
   const w = id === 'boss' ? { icon: '🐉', title: 'Boss final' } : sniperWorld(id);
   updateHeader(w.icon + ' ' + w.title, true);
-  sn = { id, mode, pool, queue: shuffledCopy(pool), idx: 0, score: 0, combo: 0, bestCombo: 0, done: 0, ok: 0,
-         stats: {}, timeLeft: 60, paused: false, locked: false, timer: null, opts: null };
+  sn = { id, mode, lvl, pool, queue: shuffledCopy(pool), idx: 0, score: 0, combo: 0, bestCombo: 0, done: 0, ok: 0,
+         stats: {}, time: SN_LEVELS[lvl].time, timeLeft: SN_LEVELS[lvl].time, paused: false, locked: false, timer: null, opts: null, hint: false };
   if (mode === 'defi') sn.timer = setInterval(sniperTick, 100);
   sniperRender();
 }
@@ -4161,8 +4410,8 @@ function sniperTick() {
   if (sn.paused) return;
   sn.timeLeft = Math.max(0, sn.timeLeft - 0.1);
   const bar = document.getElementById('snTime');
-  if (bar) { bar.style.width = (sn.timeLeft / 60 * 100) + '%'; bar.style.background = sn.timeLeft < 10 ? 'var(--red)' : 'var(--teal)'; }
-  if (sn.timeLeft <= 0) sniperEnd();
+  if (bar) { bar.style.width = (sn.timeLeft / sn.time * 100) + '%'; bar.style.background = sn.timeLeft < 10 ? 'var(--red)' : 'var(--teal)'; }
+  if (sn.timeLeft <= 0 && !sn.locked) sniperEnd();
 }
 
 function sniperCurrent() {
@@ -4177,63 +4426,140 @@ function sniperOptions(cur) {
   return shuffledCopy([cat, ...others]);
 }
 
+function sniperAnswerZone(cur) {
+  if (sn.lvl === 1) {
+    sn.opts = sniperOptions(cur);
+    return `<div class="sn-grid">${sn.opts.map(k => { const c = GRAM_CATS[k];
+      return `<button class="sn-btn${c.n.length > 16 ? ' sn-long' : ''}" style="--c:${c.c}" onclick="sniperAnswer('${k}', this)"><span class="sn-btn-i">${c.i}</span>${c.n}</button>`; }).join('')}</div>`;
+  }
+  if (sn.lvl === 2) {
+    const groups = sniperFamily(cur);
+    const opts = groups.map(([g, ks]) => {
+      const o = ks.map(k => `<option value="${k}">${GRAM_CATS[k].n}</option>`).join('');
+      return g ? `<optgroup label="${g}">${o}</optgroup>` : o;
+    }).join('');
+    const n = groups.reduce((s, g) => s + g[1].length, 0);
+    return `<label class="sn-hole-q" for="snSel">Choisis parmi ${n} réponses :</label>
+      <select id="snSel" class="sn-select" onchange="document.getElementById('snShoot').disabled = !this.value">
+        <option value="" selected disabled>— Ouvre la liste —</option>${opts}</select>
+      <button id="snShoot" class="btn btn-accent sn-big" disabled onclick="sniperAnswer(document.getElementById('snSel').value, this)">🎯 Tirer</button>`;
+  }
+  const q = SN_HOLE[cur.w.id] || 'Réponse';
+  return `<form class="sn-holeform" onsubmit="event.preventDefault(); sniperType()">
+      <label class="sn-hole-q" for="snIn">${q} :</label>
+      <input id="snIn" class="sn-hole" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="écris ici…">
+      <div id="snVague" class="sn-vague" role="status"></div>
+      <button type="submit" class="btn btn-accent sn-big">🎯 Valider</button>
+      <div class="sn-row2">
+        <button type="button" class="btn sn-calm" onclick="sniperHint()">💡 Indice</button>
+        <button type="button" class="btn sn-calm" onclick="sniperGiveUp()">🤷 Je ne sais pas</button>
+      </div>
+    </form>`;
+}
+
 function sniperRender() {
   const cur = sniperCurrent();
   const cam = cur.w.id === 'cam';
-  sn.opts = sniperOptions(cur);
+  sn.hint = false;
   const mult = Math.min(3, 1 + Math.floor(sn.combo / 3) * 0.5);
+  const L = SN_LEVELS[sn.lvl];
   const top = sn.mode === 'defi'
-    ? `<div class="quiz-progress-bar sn-timebar"><div class="fill" id="snTime" style="width:${sn.timeLeft / 60 * 100}%"></div></div>`
+    ? `<div class="quiz-progress-bar sn-timebar"><div class="fill" id="snTime" style="width:${sn.timeLeft / sn.time * 100}%"></div></div>`
     : `<div class="sn-count">Question ${sn.done + 1} / 12</div>`;
-  const btns = sn.opts.map(k => { const c = GRAM_CATS[k];
-    return `<button class="sn-btn${c.n.length > 16 ? ' sn-long' : ''}" style="--c:${c.c}" onclick="sniperAnswer('${k}', this)"><span class="sn-btn-i">${c.i}</span>${c.n}</button>`; }).join('');
   document.getElementById('sniperContent').innerHTML = `
     ${top}
-    <div class="sn-hud"><span>⭐ ${sn.score}</span><span>${sn.combo >= 3 ? '🔥 combo ×' + mult : sn.combo ? '🔥 ' + sn.combo : ''}</span></div>
+    <div class="sn-hud"><span>⭐ ${sn.score}</span><span class="sn-lvl-tag">${L.i} ${L.n}</span><span>${sn.combo >= 3 ? '🔥 combo ×' + mult : sn.combo ? '🔥 ' + sn.combo : ''}</span></div>
     <div class="sn-card${cam ? ' sn-boss' : ''}">
       <div class="sn-world-tag">${cur.w.icon} ${cur.w.title}${cam ? ' — points doublés' : ''}</div>
       <div class="sn-sentence" id="snSentence">${sniperSentenceHTML(cur.it)}</div>
     </div>
-    <div class="sn-grid">${btns}</div>
+    <div id="snZone">${sniperAnswerZone(cur)}</div>
     <div id="snFeedback"></div>`;
+  if (sn.lvl === 3) setTimeout(() => { const i = document.getElementById('snIn'); if (i) i.focus(); }, 60);
 }
 
-function sniperAnswer(k, btn) {
+// Niveau 3 : réponse écrite
+function sniperType() {
   if (sn.locked) return;
+  const inp = document.getElementById('snIn');
+  const cur = sniperCurrent();
+  const r = sniperMatch(inp.value, cur.it[1]);
+  const v = document.getElementById('snVague');
+  if (r.status === 'empty') { v.innerHTML = 'Écris ta réponse dans le trou ✍️'; inp.focus(); return; }
+  if (r.status === 'vague') { v.innerHTML = '🤏 Presque ! ' + r.msg; inp.focus(); return; }
+  inp.disabled = true;
+  sniperResolve(r.status !== 'ko', inp, { typed: inp.value.trim(), spell: r.status === 'spell' });
+}
+
+function sniperHint() {
+  if (sn.locked || sn.hint) return;
+  sn.hint = true;
+  const cat = sniperCurrent().it[1];
+  const name = SN_FULL[cat] && SN_FULL[cat].length < 30 ? SN_FULL[cat] : GRAM_CATS[cat].n;
+  const word = name.split(/[\s(]/)[0];
+  document.getElementById('snVague').innerHTML = `💡 Ça commence par <b>« ${sniperEsc(word.slice(0, 2))}… »</b> (${word.length} lettres pour le premier mot). Points divisés par 2.`;
+  document.getElementById('snIn').focus();
+}
+
+function sniperGiveUp() {
+  if (sn.locked) return;
+  const inp = document.getElementById('snIn'); inp.disabled = true;
+  sniperResolve(false, inp, { gaveUp: true });
+}
+
+// Niveaux 1 et 2 : réponse choisie
+function sniperAnswer(k, el) {
+  if (sn.locked || !k) return;
+  if (sn.lvl === 2) { const s = document.getElementById('snSel'); if (s) s.disabled = true; }
+  sniperResolve(k === sniperCurrent().it[1], el, { chosen: k });
+}
+
+function sniperResolve(ok, el, info) {
   sn.locked = true;
   const cur = sniperCurrent();
   const cat = cur.it[1];
-  const ok = k === cat;
+  const c = GRAM_CATS[cat];
   sn.stats[cat] = sn.stats[cat] || [0, 0];
   sn.stats[cat][1]++;
+  document.getElementById('snSentence').innerHTML = sniperSentenceHTML(cur.it, cat);
+  const fullName = SN_FULL[cat] || c.n;
   if (ok) {
     sn.stats[cat][0]++; sn.ok++;
     sn.combo++; sn.bestCombo = Math.max(sn.bestCombo, sn.combo);
     const mult = Math.min(3, 1 + Math.floor((sn.combo - 1) / 3) * 0.5);
-    const pts = Math.round((cur.w.id === 'cam' ? 20 : 10) * mult);
+    let pts = Math.round((cur.w.id === 'cam' ? 20 : 10) * mult * SN_LEVELS[sn.lvl].mult);
+    if (sn.hint) pts = Math.round(pts / 2);
     sn.score += pts;
-    btn.classList.add('sn-ok');
-    document.getElementById('snSentence').innerHTML = sniperSentenceHTML(cur.it, cat);
-    document.getElementById('snFeedback').innerHTML = `<div class="sn-plus">+${pts}</div>`;
-    setTimeout(sniperNext, 650);
-  } else {
-    sn.combo = 0; sn.paused = true;
-    btn.classList.add('sn-ko');
-    // La même question revient un peu plus tard : répétition espacée dans la partie.
-    sn.queue.splice(Math.min(sn.queue.length, sn.idx + 4), 0, cur);
-    const c = GRAM_CATS[cat];
-    document.getElementById('snSentence').innerHTML = sniperSentenceHTML(cur.it, cat);
-    document.getElementById('snFeedback').innerHTML = `
-      <div class="sn-why" style="--c:${c.c}">
-        <div>❌ C'était : <b>${c.i} ${c.n}</b></div>
-        <div class="sn-why-r">${cur.it[2]}</div>
-        <button class="btn btn-accent" style="width:100%;margin-top:12px" onclick="sniperNext()">Continuer ➜</button>
-      </div>`;
+    el.classList.add('sn-ok');
+    if (info.spell) {
+      // Bonne réponse mal orthographiée : pas de pénalité, on montre la bonne écriture.
+      sn.paused = true;
+      document.getElementById('snFeedback').innerHTML = `<div class="sn-plus">+${pts}</div>
+        <div class="sn-spell">✅ Bonne réponse ! On l'écrit : <b>${fullName}</b></div>
+        <button class="btn btn-accent sn-big" style="margin-top:10px" onclick="sniperNext()">Continuer ➜</button>`;
+    } else {
+      document.getElementById('snFeedback').innerHTML = `<div class="sn-plus">+${pts}</div>`;
+      setTimeout(sniperNext, 650);
+    }
+    return;
   }
+  sn.combo = 0; sn.paused = true;
+  el.classList.add('sn-ko');
+  // La même question revient un peu plus tard : répétition espacée dans la partie.
+  sn.queue.splice(Math.min(sn.queue.length, sn.idx + 4), 0, cur);
+  const yours = info.chosen && GRAM_CATS[info.chosen] ? `Tu as choisi : ${GRAM_CATS[info.chosen].n}.`
+    : info.typed ? `Tu as écrit : « ${sniperEsc(info.typed)} ».` : '';
+  document.getElementById('snFeedback').innerHTML = `
+    <div class="sn-why" style="--c:${c.c}">
+      <div>${info.gaveUp ? '🤷' : '❌'} C'était : <b>${c.i} ${fullName}</b></div>
+      ${yours ? `<div class="sn-yours">${yours}</div>` : ''}
+      <div class="sn-why-r">${cur.it[2]}</div>
+      <button class="btn btn-accent" style="width:100%;margin-top:12px" onclick="sniperNext()">Continuer ➜</button>
+    </div>`;
 }
 
 function sniperNext() {
-  if (!sn) return;
+  if (!sn || !sn.locked) return;
   sn.idx++; sn.done++; sn.locked = false; sn.paused = false;
   if (sn.mode === 'calme' && sn.done >= 12) return sniperEnd();
   if (sn.mode === 'defi' && sn.timeLeft <= 0) return sniperEnd();
@@ -4245,12 +4571,13 @@ function sniperEnd() {
   const answered = Object.values(sn.stats).reduce((s, x) => s + x[1], 0);
   const acc = answered ? Math.round(sn.ok / answered * 100) : 0;
   const d = sniperStore();
-  const st = d.w[sn.id] || { best: 0, acc: 0, games: 0 };
+  const key = sniperSKey(sn.id, sn.lvl);
+  const st = d.w[key] || { best: 0, acc: 0, games: 0 };
   const record = sn.score > (st.best || 0);
   st.games = (st.games || 0) + 1;
   if (record) st.best = sn.score;
   if (answered >= 8) st.acc = Math.max(st.acc || 0, acc); // les étoiles demandent au moins 8 réponses
-  d.w[sn.id] = st; sniperSave(d);
+  d.w[key] = st; sniperSave(d);
   const rows = Object.entries(sn.stats).sort((a, b) => (a[1][0] / a[1][1]) - (b[1][0] / b[1][1])).slice(0, 8).map(([k, [ok, tot]]) => {
     const c = GRAM_CATS[k];
     return `<div class="sn-stat"><span>${c.i} ${c.n}</span><div class="sn-statbar"><div style="width:${Math.round(ok / tot * 100)}%;background:${c.c}"></div></div><span>${ok}/${tot}</span></div>`;
@@ -4258,12 +4585,15 @@ function sniperEnd() {
   const weak = Object.entries(sn.stats).filter(([, [ok, tot]]) => ok / tot < 0.75).sort((a, b) => a[1][0] / a[1][1] - b[1][0] / b[1][1])[0];
   const tip = weak ? `<div class="sn-why" style="--c:${GRAM_CATS[weak[0]].c}"><b>À retravailler : ${GRAM_CATS[weak[0]].i} ${GRAM_CATS[weak[0]].n}</b><div class="sn-why-r">${GRAM_CATS[weak[0]].r}</div></div>` : (answered ? '<p class="sn-lead">Aucune notion en difficulté : bravo ! 🎉</p>' : '');
   const stars = answered >= 8 ? sniperStarsHTML(sniperStars(acc)) : '<small>(au moins 8 réponses pour gagner des étoiles)</small>';
+  const up = sn.lvl < 3 && answered >= 8 && sniperStars(acc) >= 2
+    ? `<button class="sn-next" onclick="sniperSetLevel(${sn.lvl + 1}, '${sn.id}')">🚀 Essaie le niveau ${sn.lvl + 1} : ${SN_LEVELS[sn.lvl + 1].s.toLowerCase()} !</button>` : '';
   document.getElementById('sniperContent').innerHTML = `
     <div class="score-screen">
       <div style="font-size:3rem;margin-bottom:8px">${record ? '🏆' : acc >= 80 ? '⭐' : '💪'}</div>
       <div class="sn-final">${sn.score} points</div>
-      <div class="score-sub">${acc} % de bonnes réponses · ${stars}</div>
+      <div class="score-sub">${SN_LEVELS[sn.lvl].i} ${SN_LEVELS[sn.lvl].n} · ${acc} % de bonnes réponses · ${stars}</div>
       <div class="score-sub">${record ? 'Nouveau record !' : 'Record : ' + st.best + ' points'} · meilleur combo : ${sn.bestCombo}</div>
+      ${up}
       <div class="sn-stats">${rows}</div>
       ${tip}
       <div class="score-actions">
@@ -4272,7 +4602,7 @@ function sniperEnd() {
       </div>
     </div>`;
   recordCompletion(state.subject + '_' + state.chapter + '_sniper');
-  if (sn.done) addXP(Math.min(20, Math.round(sn.score / 15)), 'sniper de mots');
+  if (sn.done) addXP(Math.min(10 + 10 * sn.lvl, Math.round(sn.score / 15)), 'sniper de mots');
 }
 
 // ── INIT ─────────────────────────────────────────────────────
