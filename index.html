@@ -458,6 +458,33 @@ body {
 }
 .reading-active { border-left: 3px solid var(--green); }
 
+/* Tableaux des résumés : lignes bien séparées */
+.summary-content .sum-table-wrap { overflow-x: auto; margin: 10px 0 14px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--text) 22%, transparent); }
+.summary-content .sum-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; line-height: 1.5; }
+.summary-content .sum-table.sum-wide { min-width: 560px; }
+.summary-content .sum-table th, .summary-content .sum-table td { border: 1px solid color-mix(in srgb, var(--text) 16%, transparent); padding: 9px 10px; vertical-align: top; text-align: left; }
+.summary-content .sum-table tr:first-child > th { border-top: none; }
+.summary-content .sum-table tr > :first-child { border-left: none; }
+.summary-content .sum-table tr > :last-child { border-right: none; }
+.summary-content .sum-table tr:last-child > * { border-bottom: none; }
+.summary-content .sum-table th { background: var(--card2); color: var(--yellow); font-weight: 700; }
+.summary-content .sum-table tr:nth-child(even) > td { background: color-mix(in srgb, var(--text) 4%, transparent); }
+.summary-content .sum-table td:first-child { font-weight: 600; }
+.summary-content .sum-def th { width: 36%; background: var(--card); color: var(--text); font-weight: 400; }
+.summary-content .sum-def th strong { color: var(--yellow); }
+.summary-content .sum-def td:first-child { font-weight: 400; }
+.summary-content .sum-label { margin-bottom: 4px; }
+@media (max-width: 700px) {
+  .summary-content .sum-cards, .summary-content .sum-cards tbody, .summary-content .sum-cards tr, .summary-content .sum-cards td, .summary-content .sum-cards th { display: block; width: auto; }
+  .summary-content .sum-cards tr.sum-head { display: none; }
+  .summary-content .sum-cards tr { border-bottom: 2px solid color-mix(in srgb, var(--text) 22%, transparent); padding: 4px 0; }
+  .summary-content .sum-cards tr:last-child { border-bottom: none; }
+  .summary-content .sum-cards td, .summary-content .sum-cards th { border: none; padding: 4px 12px; background: none !important; }
+  .summary-content .sum-cards tr > :first-child { color: var(--yellow); font-weight: 700; font-size: 0.95rem; padding-top: 10px; }
+  .summary-content .sum-cards td[data-label]::before { content: attr(data-label) " : "; display: block; color: var(--text2); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.03em; }
+  .summary-content .sum-cards td:last-child { padding-bottom: 10px; }
+}
+
 /* MINDMAP */
 .mindmap-wrap { overflow-x: auto; }
 .mindmap-svg { display: block; margin: 0 auto; max-width: 100%; }
@@ -2537,11 +2564,135 @@ function restartFlash() {
   startFlash(DATA[state.subject].chapters[state.chapter]);
 }
 
+// ── RÉSUMÉS : définitions rangées en tableaux lisibles ──
+// Appliqué à l'affichage de chaque résumé : les listes « Terme : définition » deviennent un tableau
+// à 2 colonnes, et tous les tableaux reçoivent des bordures et des lignes bien séparées.
+const SUM_SKIP = /^(probl[ée]matique|vocabulaire|à retenir|a retenir|attention|consigne)\b/i;
+
+function sumDefParts(el) {
+  if (!/^(P|LI)$/.test(el.tagName)) return null;
+  if (el.querySelector('img, table, ul, ol, div')) return null;
+  let lead = '', strong = null;
+  for (const n of el.childNodes) {
+    if (n.nodeType === 3) { if (n.textContent.trim()) { lead += n.textContent; if (lead.trim().length > 3) return null; } continue; }
+    if (n.nodeType === 1 && /^(STRONG|B)$/.test(n.tagName)) { strong = n; break; }
+    return null;
+  }
+  if (!strong) return null;
+  let term = strong.textContent.trim();
+  if (!term || term.length > 60 || SUM_SKIP.test(term)) return null;
+  // Ce qui suit le terme
+  const rest = document.createElement('div');
+  let started = false;
+  for (const n of [...el.childNodes]) { if (n === strong) { started = true; continue; } if (started) rest.appendChild(n.cloneNode(true)); }
+  let html = rest.innerHTML;
+  const sep = /^\s*(?:&nbsp;|\s)*([:=→—–]|-(?=\s))\s*/;
+  let termHTML = strong.innerHTML;
+  if (/[:：]\s*$/.test(term)) { termHTML = termHTML.replace(/\s*[:：]\s*$/, ''); }
+  else if (sep.test(html)) { html = html.replace(sep, ''); }
+  else return null;
+  if (rest.textContent.replace(/[:=→—–\s-]/g, '').length < 2) return null;
+  const st = strong.getAttribute('style');
+  return { term: (lead.trim() ? lead.trim() + ' ' : '') + (st ? `<strong style="${st}">${termHTML}</strong>` : `<strong>${termHTML}</strong>`), def: html.trim().replace(/^<br\s*\/?>/i, '') };
+}
+
+function sumMakeTable(rows) {
+  const t = document.createElement('table');
+  t.className = 'sum-table sum-def';
+  t.innerHTML = '<tbody>' + rows.map(r => `<tr><th scope="row">${r.term}</th><td>${r.def}</td></tr>`).join('') + '</tbody>';
+  return t;
+}
+
+// Remplace dans un parent les suites d'au moins 2 éléments « Terme : définition »
+function sumGroupDefs(parent) {
+  const isList = parent.tagName === 'UL' || parent.tagName === 'OL';
+  const kids = [...parent.children];
+  let run = [];
+  for (let i = 0; i <= kids.length; i++) {
+    const el = kids[i];
+    const p = el ? sumDefParts(el) : null;
+    if (p) { run.push({ el, p }); continue; }
+    if (run.length >= 2) {
+      const table = sumMakeTable(run.map(r => r.p));
+      if (isList) {
+        // Couper la liste : avant | tableau | après, puis continuer sur la suite
+        const after = parent.cloneNode(false);
+        kids.slice(i).forEach(k => after.appendChild(k));
+        run.forEach(r => r.el.remove());
+        parent.after(table);
+        if (after.children.length) { table.after(after); sumGroupDefs(after); }
+        if (!parent.children.length) parent.remove();
+        return;
+      }
+      run[0].el.before(table);
+      run.forEach(r => r.el.remove());
+    }
+    run = [];
+  }
+}
+
+// Paragraphe « Vocabulaire : <em>mot</em> : définition · <em>mot</em> : définition »
+function sumVocabParagraph(p) {
+  const html = p.innerHTML;
+  if ((html.match(/<em>[^<]{1,60}<\/em>\s*:/g) || []).length < 2) return;
+  const m = html.match(/^\s*(<strong>[^<]{1,40}<\/strong>)\s*:?\s*/);
+  const body = m ? html.slice(m[0].length) : html;
+  const parts = body.split(/\s+·\s+/);
+  const rows = [];
+  for (const part of parts) {
+    const r = part.match(/^\s*<em>([^<]{1,60})<\/em>\s*:\s*([\s\S]+)$/);
+    if (!r) return;
+    rows.push({ term: `<strong>${r[1]}</strong>`, def: r[2].replace(/\.\s*$/, '') });
+  }
+  const t = sumMakeTable(rows);
+  if (m) { const label = document.createElement('p'); label.innerHTML = m[1]; label.className = 'sum-label'; p.before(label); }
+  p.replaceWith(t);
+}
+
+// Paragraphe avec plusieurs définitions à la suite : « <strong>A</strong> : … . <strong>B</strong> : … »
+function sumSplitMulti(p) {
+  if (p.tagName !== 'P' || p.querySelector('img, br')) return;
+  const html = p.innerHTML;
+  if ((html.match(/<strong>[^<]{1,60}<\/strong>\s*:/g) || []).length < 2) return;
+  if (!/^\s*<strong>[^<]{1,60}<\/strong>\s*:/.test(html)) return;
+  const pieces = html.split(/(?<=[.)»!?])\s+(?=<strong>[^<]{1,60}<\/strong>\s*:)/);
+  if (pieces.length < 2) return;
+  const frag = pieces.map(h => { const np = document.createElement('p'); np.innerHTML = h; return np; });
+  p.replaceWith(...frag);
+}
+
+function enhanceSummary(root) {
+  if (!root) return;
+  root.querySelectorAll('p').forEach(p => { if (p.parentElement === root) sumVocabParagraph(p); });
+  root.querySelectorAll(':scope > p').forEach(sumSplitMulti);
+  sumGroupDefs(root);
+  root.querySelectorAll('ul, ol').forEach(l => { if (l.isConnected) sumGroupDefs(l); });
+  root.querySelectorAll('table').forEach(t => {
+    t.classList.add('sum-table');
+    t.removeAttribute('style');
+    const cols = Math.max(...[...t.rows].map(r => r.cells.length), 0);
+    const rows = [...t.rows];
+    const head = rows[0] && [...rows[0].cells].every(c => c.tagName === 'TH') ? [...rows[0].cells] : null;
+    if (cols >= 3 && head && head.length === cols) {
+      // Sur téléphone : chaque ligne devient une fiche, avec l'intitulé de colonne devant chaque case
+      t.classList.add('sum-cards');
+      rows[0].classList.add('sum-head');
+      const labels = head.map(c => c.textContent.trim());
+      rows.slice(1).forEach(r => [...r.cells].forEach((c, j) => { if (r.cells.length === cols && j > 0) c.setAttribute('data-label', labels[j]); }));
+    } else if (cols >= 4) t.classList.add('sum-wide');
+    if (!t.parentElement.classList.contains('sum-table-wrap')) {
+      const w = document.createElement('div'); w.className = 'sum-table-wrap';
+      t.before(w); w.appendChild(t);
+    }
+  });
+}
+
 // ── SUMMARY ──────────────────────────────────────────────────
 function showSummary(ch) {
   showScreen('screenSummary');
   updateHeader('Résumé — ' + ch.title, true);
   document.getElementById('summaryContent').innerHTML = ch.summary;
+  enhanceSummary(document.getElementById('summaryContent'));
   recordCompletion(state.subject + '_' + state.chapter + '_summary');
 }
 // ── VIDEO ─────────────────────────────────────────────────────
