@@ -983,6 +983,16 @@ body {
 .sn-clue .sn-legend:last-child { margin-bottom: 0; }
 .sn-clue { scroll-margin-bottom: 90px; }
 
+.sn-modal { position: fixed; inset: 0; z-index: 300; background: rgba(5,8,20,0.72); display: flex; align-items: center; justify-content: center; padding: calc(16px + env(safe-area-inset-top, 0px)) 14px calc(16px + env(safe-area-inset-bottom, 0px)); animation: snFade .15s ease-out; }
+.sn-modal-box { width: 100%; max-width: 520px; max-height: 100%; display: flex; flex-direction: column; background: var(--bg2); border: 2px solid var(--yellow); border-radius: 18px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); overflow: hidden; }
+.sn-modal-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; font-weight: 800; color: var(--yellow); border-bottom: 1px solid color-mix(in srgb, var(--text) 15%, transparent); }
+.sn-modal-x { flex: none; width: 44px; height: 44px; border-radius: 50%; border: none; background: var(--card2); color: var(--text); font-size: 1.2rem; cursor: pointer; }
+.sn-modal-body { overflow-y: auto; padding: 12px 14px; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.sn-modal-body .sn-legend { margin-bottom: 8px; }
+.sn-modal-back { margin: 0 14px 14px; padding: 14px; font-size: 1.05rem; }
+body.sn-modal-open { overflow: hidden; }
+@keyframes snFade { from { opacity: 0; } to { opacity: 1; } }
+
 /* LARGE SCREEN SIDEBAR */
 @media (min-width: 1024px) {
   body { display: flex; min-height: 100vh; }
@@ -4175,7 +4185,7 @@ Object.assign(GRAM_CATS, {
   th_coup:   { n: 'Coup de théâtre', i: '💥', c: '#d63031', r: 'Changement brusque de l\'action qui surprend.' },
   th_comedie:{ n: 'Comédie', i: '😂', c: '#20bf6b', r: 'Pièce qui fait rire ou sourire et qui finit bien.' },
   th_farce:  { n: 'Farce', i: '🤡', c: '#e1b12c', r: 'Courte pièce comique, situations cocasses, personnages ridiculisés.' },
-  th_trag:   { n: 'Tragédie', i: '⚰️', c: '#2d3436', r: 'Personnages de haut rang face au destin ou au pouvoir ; la pièce finit mal.' },
+  th_trag:   { n: 'Tragédie', i: '⚰️', c: '#8e7cc3', r: 'Personnages de haut rang face au destin ou au pouvoir ; la pièce finit mal.' },
   th_mes:    { n: 'Mise en scène', i: '🎥', c: '#0984e3', r: 'L\'art de faire vivre la pièce : décor, costumes, déplacements, lumières.' },
   th_denou:  { n: 'Dénouement', i: '🏁', c: '#00b894', r: 'La fin de l\'action, quand le sort des personnages est fixé.' },
   th_prol:   { n: 'Prologue', i: '🚪', c: '#8e7cf0', r: 'Partie qui ouvre la pièce et présente la situation ou les personnages.' },
@@ -4799,7 +4809,7 @@ function sniperStart(id, mode) {
   sniperRender();
 }
 
-function sniperStop() { if (sn && sn.timer) { clearInterval(sn.timer); sn.timer = null; } }
+function sniperStop() { sniperClueClose(); if (sn && sn.timer) { clearInterval(sn.timer); sn.timer = null; } }
 
 function sniperTick() {
   if (!document.getElementById('screenSniper').classList.contains('active')) { sniperStop(); return; }
@@ -4827,8 +4837,7 @@ function sniperAnswerZone(cur) {
     sn.opts = sniperOptions(cur);
     return `<div class="sn-grid">${sn.opts.map(k => { const c = GRAM_CATS[k];
       return `<button class="sn-btn${c.n.length > 16 ? ' sn-long' : ''}" style="--c:${c.c}" onclick="sniperAnswer('${k}', this)"><span class="sn-btn-i">${c.i}</span>${c.n}</button>`; }).join('')}</div>
-      <button id="snClueBtn" class="sn-rappel-btn" onclick="sniperClue()" aria-expanded="false">📌 Rappel</button>
-      <div id="snClue" class="sn-clue" role="region" aria-label="Rappel" hidden></div>`;
+      <button id="snClueBtn" class="sn-rappel-btn" onclick="sniperClue()" aria-haspopup="dialog">📌 Rappel</button>`;
   }
   if (sn.lvl === 2) {
     const groups = sniperFamily(cur);
@@ -4856,6 +4865,7 @@ function sniperAnswerZone(cur) {
 }
 
 function sniperRender() {
+  sniperClueClose();
   const cur = sniperCurrent();
   const cam = cur.w.id === 'cam';
   sn.hint = false;
@@ -4905,22 +4915,34 @@ function sniperLegendHTML(keys) {
     return `<div class="sn-legend" style="--c:${c.c}"><div class="sn-legend-h">${c.i} ${c.n}</div><div class="sn-legend-r">${c.r}</div></div>`; }).join('');
 }
 
-// Niveau 1 : le bouton « Rappel » affiche ou masque le rappel du monde de la question.
+// Niveau 1 : le bouton « Rappel » ouvre une fenêtre par-dessus la question ; on la ferme pour revenir à la question.
 // D'abord les notions des 4 réponses proposées, puis le reste du rappel sur demande.
 function sniperClue() {
   if (sn.locked) return;
-  const box = document.getElementById('snClue'), btn = document.getElementById('snClueBtn');
-  if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = '📌 Rappel'; return; }
-  if (!box.innerHTML) {
-    const cur = sniperCurrent();
-    const shown = (sn.opts || []).filter(k => GRAM_CATS[k]);
-    const rest = cur.w.cats.filter(k => !shown.includes(k));
-    box.innerHTML = `<div class="sn-clue-h">📌 Rappel : ${cur.w.icon} ${cur.w.title}</div>
-      ${sniperLegendHTML(shown)}
-      ${rest.length ? `<button class="sn-clue-more" onclick="this.nextElementSibling.hidden=false;this.remove()">📖 Voir tout le rappel du monde (${rest.length} autre${rest.length > 1 ? 's' : ''})</button><div hidden>${sniperLegendHTML(rest)}</div>` : ''}`;
-  }
-  box.hidden = false; btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); btn.textContent = '✖ Masquer le rappel';
-  setTimeout(() => { try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }, 60);
+  sniperClueClose();
+  const cur = sniperCurrent();
+  const shown = (sn.opts || []).filter(k => GRAM_CATS[k]);
+  const rest = cur.w.cats.filter(k => !shown.includes(k));
+  const m = document.createElement('div');
+  m.id = 'snModal'; m.className = 'sn-modal';
+  m.innerHTML = `<div class="sn-modal-box" role="dialog" aria-modal="true" aria-label="Rappel">
+      <div class="sn-modal-top"><span>📌 Rappel : ${cur.w.icon} ${cur.w.title}</span><button class="sn-modal-x" onclick="sniperClueClose()" aria-label="Fermer">✖</button></div>
+      <div class="sn-modal-body">
+        ${sniperLegendHTML(shown)}
+        ${rest.length ? `<button class="sn-clue-more" onclick="this.nextElementSibling.hidden=false;this.remove()">📖 Voir tout le rappel du monde (${rest.length} autre${rest.length > 1 ? 's' : ''})</button><div hidden>${sniperLegendHTML(rest)}</div>` : ''}
+      </div>
+      <button class="btn btn-accent sn-modal-back" onclick="sniperClueClose()">↩ Revenir à la question</button>
+    </div>`;
+  m.addEventListener('click', e => { if (e.target === m) sniperClueClose(); });
+  document.body.appendChild(m);
+  document.body.classList.add('sn-modal-open');
+  document.addEventListener('keydown', sniperClueKey);
+}
+function sniperClueKey(e) { if (e.key === 'Escape') sniperClueClose(); }
+function sniperClueClose() {
+  const m = document.getElementById('snModal'); if (m) m.remove();
+  document.body.classList.remove('sn-modal-open');
+  document.removeEventListener('keydown', sniperClueKey);
 }
 
 function sniperGiveUp() {
@@ -4939,7 +4961,7 @@ function sniperAnswer(k, el) {
 function sniperResolve(ok, el, info) {
   sn.locked = true;
   const cb = document.getElementById('snClueBtn'); if (cb) cb.hidden = true;
-  const cx = document.getElementById('snClue'); if (cx) cx.hidden = true;
+  sniperClueClose();
   const cur = sniperCurrent();
   const cat = cur.it[1];
   const c = GRAM_CATS[cat];
