@@ -967,6 +967,20 @@ body {
 .sn-clue-h small { font-weight: 400; color: var(--text2); }
 .sn-clue-q { margin-top: 6px; color: var(--text2); font-size: 0.92rem; }
 @media (min-width: 900px) { .sn-clue-btn { bottom: 24px; } }
+.sn-fix { margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--card); border: 2px solid var(--c); display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 70px; }
+.sn-fix-top { font-size: 1.15rem; font-weight: 800; text-align: center; }
+.sn-chips { display: flex; flex-direction: column; gap: 6px; }
+.sn-chip { display: block; padding: 8px 12px; border-radius: 10px; font-weight: 700; font-size: 0.98rem; line-height: 1.35; }
+.sn-chip.ko { background: color-mix(in srgb, var(--red) 16%, var(--card2)); border: 1px solid color-mix(in srgb, var(--red) 55%, transparent); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--red) 70%, transparent); }
+.sn-chip.ok { background: color-mix(in srgb, var(--c) 30%, var(--card2)); border: 1px solid var(--c); }
+.sn-step { background: var(--card2); border-radius: 10px; padding: 10px 12px; line-height: 1.55; font-size: 0.98rem; }
+.sn-step-h { font-weight: 800; margin-bottom: 4px; display: flex; align-items: center; gap: 8px; color: var(--yellow); }
+.sn-step-n { display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 50%; background: var(--yellow); color: #222; font-size: 0.8rem; flex: none; }
+.sn-step b { color: var(--yellow); }
+.sn-memo { border-left: 4px solid var(--c); padding: 8px 12px; background: color-mix(in srgb, var(--c) 12%, transparent); border-radius: 0 10px 10px 0; line-height: 1.5; font-size: 0.95rem; }
+.sn-fix-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
+.sn-fix-btns .btn { padding: 13px 8px; }
+.sn-again { text-align: center; color: var(--text2); font-size: 0.85rem; }
 
 /* LARGE SCREEN SIDEBAR */
 @media (min-width: 1024px) {
@@ -4449,6 +4463,229 @@ function sniperFamily(cur) {
   return groups;
 }
 
+// ── SNIPER : correction détaillée en cas d'erreur ──
+// {w} = le mot encadré (ou « le mot encadré » s'il est long).
+const SN_TEST = {
+  nom: 'Mets « le », « un » ou « mon » devant {w} : si ça marche, c\'est un nom.',
+  verbe: 'Encadre {w} avec « ne… pas », ou change le temps (hier… / demain…) : si {w} se transforme, c\'est un verbe.',
+  det: 'Regarde le mot juste <b>APRÈS</b> {w} : c\'est un nom (ou un adjectif + un nom) ? Alors {w} est un déterminant. Essaie de le remplacer par « un » ou « ce ».',
+  pro: 'Regarde le mot juste <b>APRÈS</b> {w} : c\'est un verbe ? Alors {w} est un pronom. Demande-toi : quel nom remplace-t-il ?',
+  adj: 'Ajoute « très » devant {w} : ça marche, et {w} décrit un nom ? C\'est un adjectif.',
+  prep: '{w} est-il suivi d\'un groupe qu\'il introduit (un nom, un infinitif) ? Essaie de l\'enlever : la phrase ne marche plus. C\'est une préposition.',
+  adv: '{w} ne change jamais (pas de féminin, pas de pluriel) et précise un verbe, un adjectif ou toute la phrase ? C\'est un adverbe.',
+  cc: 'Récite « <b>Mais où est donc Ornicar ?</b> » : {w} fait partie de la liste (mais, ou, et, donc, or, ni, car) ? C\'est une conjonction de coordination.',
+  cs: '{w} ouvre une proposition avec son propre verbe, qui ne tient <b>pas seule</b>, et il ne remplace aucun nom ? C\'est une conjonction de subordination.',
+  interj: '{w} exprime une émotion (surprise, douleur, joie, colère) ? C\'est une interjection.',
+  onomat: 'Lis {w} à voix haute : il imite un <b>bruit</b> ? C\'est une onomatopée.',
+  sujet: 'Pose la question « <b>Qui est-ce qui</b> + verbe ? » (ou « Qu\'est-ce qui… ? »). La réponse est le sujet. Vérifie avec « C\'est… qui ».',
+  cod: 'Juste après le verbe, pose « verbe + <b>qui ? quoi ?</b> » <b>sans petit mot</b> (pas de à, de). La réponse est le COD.',
+  coi: 'Pose « verbe + <b>à qui ? à quoi ? de qui ? de quoi ?</b> ». La réponse commence par à / de ? C\'est un COI.',
+  attr: 'Le verbe est-il un <b>verbe d\'état</b> (être, paraître, sembler, devenir, rester, avoir l\'air) ? {w} décrit le sujet ? C\'est un attribut du sujet.',
+  agent: 'Le sujet <b>subit</b> l\'action (voix passive : « est + participe ») ? Pose « <b>par qui ?</b> » : c\'est {w} qui fait vraiment l\'action. C\'est le complément d\'agent.',
+  cess: 'Essaie d\'<b>enlever</b> {w} : la phrase devient bizarre ou incomplète (« Il va. », « Ça coûte. ») ? Alors il est indispensable : complément essentiel.',
+  cct: 'Essaie d\'<b>enlever</b> ou de <b>déplacer</b> {w} : la phrase tient encore, donc c\'est un CC. Puis demande « <b>Quand ?</b> » : la réponse est {w}. C\'est un CC de temps.',
+  ccl: 'Essaie d\'<b>enlever</b> ou de <b>déplacer</b> {w} : la phrase tient encore, donc c\'est un CC. Puis demande « <b>Où ?</b> » : la réponse est {w}. C\'est un CC de lieu.',
+  ccm: 'Essaie d\'<b>enlever</b> ou de <b>déplacer</b> {w} : la phrase tient encore, donc c\'est un CC. Puis demande « <b>Comment ?</b> » : la réponse est {w}. C\'est un CC de manière.',
+  ccc: 'Essaie d\'<b>enlever</b> {w} : la phrase tient encore, donc c\'est un CC. Puis demande « <b>Pourquoi ? À cause de quoi ?</b> » : la réponse est {w}. C\'est un CC de cause.',
+  ccb: 'Essaie d\'<b>enlever</b> {w} : la phrase tient encore, donc c\'est un CC. Puis demande « <b>Dans quel but ? Pour obtenir quoi ?</b> » : la réponse est {w}. C\'est un CC de but.',
+  ccmoy: 'Essaie d\'<b>enlever</b> {w} : la phrase tient encore, donc c\'est un CC. Puis demande « <b>Avec quoi ? Par quel moyen ?</b> » : la réponse est {w}. C\'est un CC de moyen.',
+  epi: '{w} est un adjectif <b>collé au nom</b>, sans virgule et sans verbe entre les deux ? C\'est une épithète.',
+  cdn: '{w} commence par une <b>préposition</b> (de, à, en, pour…) et complète le <b>nom</b> juste avant ? C\'est un complément du nom.',
+  app: '{w} est séparé du nom par une <b>virgule</b>, et on peut l\'enlever ? C\'est une apposition.',
+  rel: '{w} commence par <b>qui, que, dont, où</b> et complète le nom juste avant ? C\'est une proposition relative.',
+  ind: 'Compte les verbes conjugués : une proposition par verbe. {w} pourrait-il faire une phrase <b>tout seul</b>, sans dépendre d\'une autre ? C\'est une indépendante.',
+  princ: 'Une autre proposition (qui commence par qui, que, quand, parce que…) <b>dépend</b> de {w} ? Alors {w} est la principale.',
+  srel: 'Le premier mot de {w} est <b>qui, que, dont ou où</b>, et il remplace un nom placé juste avant ? C\'est une subordonnée relative.',
+  sconj: '{w} commence par « <b>que</b> », mais aucun nom juste avant n\'est remplacé ; elle répond à « verbe + quoi ? ». C\'est une subordonnée conjonctive.',
+  scirc: '{w} commence par quand, parce que, si, bien que, pour que… et répond à <b>quand ? pourquoi ? à quelle condition ?</b> C\'est une subordonnée circonstancielle.',
+  present: 'Ajoute « <b>en ce moment</b> » : ça colle, et le verbe est en <b>un seul mot</b> ? C\'est le présent.',
+  imparf: 'Regarde la <b>fin</b> du verbe : -ais, -ait, -ions, -iez, -aient ? Ajoute « autrefois » : ça colle. C\'est l\'imparfait.',
+  ps: 'Le verbe est en <b>un seul mot</b> et finit par -a, -it, -ut, -èrent, -irent, -urent (action soudaine d\'un récit) ? C\'est le passé simple.',
+  futur: 'Ajoute « <b>demain</b> » : ça colle. La fin est -rai, -ras, -ra, -rons, -rez, -ront ? C\'est le futur.',
+  pc: 'Le verbe a <b>DEUX mots</b> : avoir ou être au <b>présent</b> (ai, as, a, est, sont…) + un participe passé ? C\'est le passé composé.',
+  pqp: 'Le verbe a <b>DEUX mots</b> : avoir ou être à l\'<b>imparfait</b> (avais, avait, était, étaient…) + un participe passé ? C\'est le plus-que-parfait.',
+  cond: 'La fin est -rais, -rait, -raient : le « r » du futur + la fin de l\'imparfait. On peut souvent ajouter « si… ». C\'est le conditionnel.',
+  subj: 'Le verbe vient après « <b>que</b> » (il faut que, bien que, pour que…) ? C\'est le subjonctif.',
+  imper: 'Cherche le sujet : il <b>n\'y en a pas</b> ! C\'est un ordre ou un conseil. C\'est l\'impératif.',
+  pref: 'La partie encadrée est collée au <b>DÉBUT</b> du mot ? Enlève-la : il reste un mot qui existe. C\'est un préfixe.',
+  suf: 'La partie encadrée est collée à la <b>FIN</b> du mot ? Enlève-la : il reste la base. C\'est un suffixe.',
+  rad: 'Enlève ce qui est ajouté au début et à la fin : il reste la <b>base</b> qui porte le sens. C\'est le radical.',
+  comp: 'Le mot est fait de <b>plusieurs mots</b> qui existent tout seuls (avec un trait d\'union ou des espaces) ? C\'est un mot composé.',
+  decl: 'Regarde la ponctuation : un <b>point</b>, et la phrase donne juste une information ? C\'est une déclarative.',
+  inter: 'La phrase pose une <b>question</b> (point d\'interrogation, « est-ce que », sujet inversé) ? C\'est une interrogative.',
+  inj: 'La phrase donne un <b>ordre</b>, un conseil ou une interdiction (souvent un verbe sans sujet) ? C\'est une injonctive, même avec un « ! ».',
+  excl: 'La phrase exprime une <b>émotion</b> forte (Quel… ! Comme… ! Que… !) sans donner d\'ordre ? C\'est une exclamative.',
+  th_acte: 'On parle d\'une <b>GRANDE</b> partie de la pièce, découpée en scènes ? C\'est un acte.',
+  th_scene: 'On parle d\'une partie d\'un acte, qui change quand un personnage <b>entre ou sort</b> ? C\'est une scène.',
+  th_mono: 'Combien de personnages sur scène ? <b>Un seul</b>, qui parle ? C\'est un monologue.',
+  th_dial: '<b>Plusieurs</b> personnages échangent des paroles ? C\'est un dialogue.',
+  th_repl: 'C\'est ce que dit <b>un</b> personnage avant que le suivant prenne la parole ? C\'est une réplique.',
+  th_tirade: 'C\'est une réplique, mais <b>très longue</b> ? C\'est une tirade.',
+  th_stich: 'Plein de répliques <b>très courtes</b> qui s\'enchaînent vite ? C\'est une stichomythie.',
+  th_aparte: 'Qui entend ces paroles ? <b>Seulement le public</b>, pas les autres personnages ? C\'est un aparté.',
+  th_didas: 'Ce texte n\'est <b>dit par aucun personnage</b> (décor, gestes, ton), souvent en italique ? C\'est une didascalie.',
+  th_quipro: 'Un personnage <b>confond</b> quelqu\'un ou quelque chose avec un autre ? C\'est un quiproquo.',
+  th_coup: 'Un événement <b>inattendu</b> change brusquement l\'action ? C\'est un coup de théâtre.',
+  th_comedie: 'La pièce fait rire et <b>finit bien</b> ? C\'est une comédie.',
+  th_farce: 'Pièce <b>courte</b>, très comique, avec des personnages ridicules (tromperies, coups de bâton) ? C\'est une farce.',
+  th_trag: 'Des personnages importants (rois, princesses) face au destin, et la pièce <b>finit mal</b> ? C\'est une tragédie.',
+  th_mes: 'On parle de la façon de <b>jouer</b> la pièce : décor, costumes, lumières, déplacements ? C\'est la mise en scène.',
+  th_denou: 'C\'est la <b>FIN</b> de l\'histoire, quand on sait ce que deviennent les personnages ? C\'est le dénouement.',
+  th_prol: 'C\'est le <b>DÉBUT</b>, qui présente la situation ou les personnages ? C\'est le prologue.',
+  th_drama: 'On parle d\'une <b>personne</b> qui écrit des pièces ? C\'est un dramaturge.',
+  fs_comp: 'Cherche un <b>outil de comparaison</b> : comme, tel, pareil à, ressembler à, plus… que. Il y en a un ? C\'est une comparaison.',
+  fs_meta: 'Deux choses sont rapprochées, mais il n\'y a <b>aucun outil</b> (pas de « comme ») ? C\'est une métaphore.',
+  fs_perso: 'Une chose ou un animal fait quelque chose d\'<b>humain</b> (parler, pleurer, se réveiller) ? C\'est une personnification.',
+  fs_oxy: 'Deux mots de sens <b>contraire</b> sont <b>collés</b> l\'un à l\'autre ? C\'est un oxymore.',
+  fs_anti: 'Deux idées <b>contraires</b> dans la phrase, mais <b>séparées</b> (pas collées) ? C\'est une antithèse.',
+  fs_hyper: 'C\'est <b>exagéré</b>, impossible en vrai ? C\'est une hyperbole.',
+  fs_ana: 'Regarde le <b>DÉBUT</b> de chaque phrase ou de chaque vers : c\'est le même mot qui revient ? C\'est une anaphore.',
+  fs_enum: 'Il y a une <b>longue liste</b> de mots, sans qu\'ils deviennent de plus en plus forts ? C\'est une accumulation.',
+  fs_grad: 'Les mots <b>montent</b> en force (ou descendent), du plus faible au plus fort ? C\'est une gradation.',
+  fs_allit: 'Lis à voix haute : un son de <b>consonne</b> revient (sss, rrr, vvv) ? C\'est une allitération.',
+  fs_asson: 'Lis à voix haute : un son de <b>voyelle</b> revient (ou, i, an) ? C\'est une assonance.',
+  fs_euph: 'C\'est une façon <b>douce</b> de dire quelque chose de dur ou de triste ? C\'est un euphémisme.',
+  fs_lito: 'On dit <b>MOINS</b> (souvent avec « pas ») pour faire comprendre <b>PLUS</b> ? C\'est une litote.'
+};
+
+// Les confusions classiques : comment faire la différence
+const SN_PAIRS = {
+  'adj|det': 'Le déterminant se place <b>devant</b> le nom pour le présenter (le, mon, ce, des). L\'adjectif le <b>décrit</b> et accepte « très » (<i>très grand</i>).',
+  'det|nom': 'Le nom désigne une personne, une chose, une idée. Le déterminant est le petit mot <b>juste devant</b> lui (le, un, mon, ce).',
+  'adv|cs': 'La conjonction de subordination <b>ouvre une proposition</b> avec un verbe (<i>quand il pleut</i>). L\'adverbe précise juste un mot ou la phrase (<i>souvent</i>, <i>très</i>).',
+  'cs|prep': 'La préposition est suivie d\'un <b>nom ou d\'un infinitif</b> (<i>avant le cours</i>). La conjonction est suivie d\'une proposition avec un <b>verbe conjugué</b> (<i>avant que tu partes</i>).',
+  'adj|pro': 'Le pronom <b>remplace</b> un nom (souvent devant le verbe). L\'adjectif <b>décrit</b> un nom.',
+  'adv|pro': 'Le pronom <b>remplace</b> un nom (<i>je le vois</i>). L\'adverbe <b>précise</b> un verbe ou un adjectif et ne remplace rien.',
+  'nom|pro': 'Le nom accepte un déterminant devant (<i>le garçon</i>). Le pronom le <b>remplace</b> (<i>il</i>).',
+  'cess|cod': 'Le COD répond à « verbe + <b>quoi ?</b> » (<i>Il mange une pomme</i>). Le complément essentiel donne un <b>lieu, une durée, une mesure</b> (où ? combien ?) avec aller, habiter, durer, coûter…',
+  'agent|cod': 'Le complément d\'agent commence par « <b>par</b> » et la phrase est à la voix passive (<i>est arrêtée par…</i>). Le COD suit directement le verbe, sans petit mot.',
+  'epi|rel': 'L\'épithète est un <b>adjectif seul</b>. La relative a un <b>verbe</b> et commence par qui, que, dont, où.',
+  'comp|pref': 'Le préfixe n\'existe pas tout seul (re-, dé-). Le mot composé est fait de <b>vrais mots</b> qui existent seuls (porte-monnaie).',
+  'comp|suf': 'Le suffixe n\'existe pas tout seul (-ment, -eur). Le mot composé est fait de <b>vrais mots</b> qui existent seuls (pomme de terre).',
+  'adv|cc': 'Les conjonctions de coordination sont seulement : <b>mais, ou, et, donc, or, ni, car</b>. Si le mot n\'est pas dans cette liste, ce n\'en est pas une.',
+  'det|pro': 'Regarde le mot juste APRÈS : un <b>nom</b> → déterminant (<i>leur maison</i>) ; un <b>verbe</b> → pronom (<i>je leur parle</i>).',
+  'cc|cs': 'Coordination = un <b>pont</b> entre deux éléments égaux (mais, ou, et, donc, or, ni, car). Subordination = une <b>porte</b> vers une proposition qui ne tient pas seule (quand, si, parce que…).',
+  'cs|pro': 'Pour « que » : y a-t-il un <b>nom juste avant</b> qu\'il remplace ? Oui → pronom relatif (<i>le livre que je lis</i>). Non → conjonction (<i>je veux que tu viennes</i>).',
+  'adv|prep': 'Une préposition est <b>toujours suivie d\'un groupe</b> qu\'elle introduit (<i>avec son père</i>). Un adverbe peut rester <b>seul</b> (<i>il marche vite</i>).',
+  'adj|adv': 'L\'adjectif <b>s\'accorde</b> avec un nom (grand, grande, grands). L\'adverbe ne change <b>jamais</b>.',
+  'nom|verbe': 'Un nom accepte un <b>déterminant</b> devant (<i>le chant</i>). Un verbe se <b>conjugue</b> (<i>il chante, il chantait</i>).',
+  'adj|nom': 'Le nom accepte un déterminant (<i>la beauté</i>). L\'adjectif accepte « très » et décrit un nom (<i>très beau</i>).',
+  'interj|onomat': 'Interjection = une <b>émotion</b> (<i>Hélas !</i>). Onomatopée = un <b>bruit</b> (<i>Boum !</i>).',
+  'cod|coi': 'Après le verbe, y a-t-il un petit mot (<b>à, de</b>) ? Non → COD. Oui → COI.',
+  'attr|cod': 'Le verbe est-il un <b>verbe d\'état</b> (être, sembler, devenir…) ? Oui → attribut. Non, un verbe d\'action → COD.',
+  'attr|epi': 'Épithète = <b>collée</b> au nom (<i>la jeune femme</i>). Attribut = séparé du nom par un <b>verbe d\'état</b> (<i>la femme est jeune</i>).',
+  'app|epi': 'Épithète = collée au nom, <b>sans virgule</b>. Apposition = séparée par une <b>virgule</b>.',
+  'cdn|epi': 'Épithète = un <b>adjectif seul</b>. Complément du nom = un groupe qui commence par une <b>préposition</b> (de, à, en).',
+  'app|cdn': 'Le complément du nom est <b>collé</b> au nom avec une préposition. L\'apposition est séparée par une <b>virgule</b>.',
+  'cdn|rel': 'Le complément du nom n\'a <b>pas de verbe</b> conjugué. La relative a un verbe et commence par qui, que, dont, où.',
+  'app|rel': 'L\'apposition n\'a pas de verbe conjugué et est séparée par une virgule. La relative commence par qui, que, dont, où et a un verbe.',
+  'cod|sujet': 'Le sujet <b>fait</b> l\'action, souvent AVANT le verbe (Qui est-ce qui… ?). Le COD la <b>reçoit</b>, APRÈS le verbe (verbe + quoi ?).',
+  'agent|sujet': 'À la voix passive, le sujet <b>subit</b> l\'action ; celui qui la fait vraiment, c\'est le complément d\'agent (« par… »).',
+  'agent|coi': 'Le complément d\'agent arrive à la voix passive et répond à « <b>par qui ?</b> ». Le COI répond à « à qui ? de quoi ? ».',
+  'coi|cess': 'Le COI répond à « à qui ? de quoi ? ». Le complément essentiel donne un <b>lieu, un temps ou une mesure</b> (où ? combien ?) avec aller, habiter, coûter, durer…',
+  'ccc|ccb': 'Cause = ce qui a <b>provoqué</b> l\'action, avant (à cause de, parce que). But = ce qu\'on veut <b>obtenir</b>, après (pour, afin de).',
+  'ccm|ccmoy': 'Manière = <b>comment</b> on agit (calmement, avec courage). Moyen = avec quel <b>objet ou outil</b> (avec une clé, en bus).',
+  'srel|sconj': 'Relative : qui / que / dont / où <b>remplace un nom</b> juste avant. Conjonctive : « que » ne remplace <b>rien</b> ; elle complète le verbe.',
+  'scirc|sconj': 'Conjonctive (que) = répond à « verbe + <b>quoi ?</b> ». Circonstancielle (quand, parce que, si…) = répond à <b>quand ? pourquoi ? à quelle condition ?</b>',
+  'scirc|srel': 'Relative = complète un <b>nom</b> (qui, que, dont, où). Circonstancielle = donne une circonstance, comme un CC (quand, parce que, si…).',
+  'ind|princ': 'Indépendante = <b>personne</b> ne dépend d\'elle. Principale = une <b>subordonnée</b> dépend d\'elle.',
+  'imparf|ps': 'Imparfait = décor, habitude (-ait, -aient). Passé simple = action soudaine (-a, -it, -ut, -èrent).',
+  'pc|pqp': 'Regarde l\'auxiliaire : au <b>présent</b> (a, est) → passé composé ; à l\'<b>imparfait</b> (avait, était) → plus-que-parfait.',
+  'pc|ps': 'Passé composé = <b>DEUX mots</b> (<i>il a fini</i>). Passé simple = <b>UN seul</b> (<i>il finit</i>).',
+  'cond|futur': 'Futur : -rai, -ra, -ront. Conditionnel : -rai<b>s</b>, -rai<b>t</b>, -raient (comme l\'imparfait).',
+  'cond|imparf': 'Les deux finissent en -ait, mais le conditionnel a un « <b>r</b> » avant : <i>il chantait / il chante<b>r</b>ait</i>.',
+  'present|subj': 'Mets « il faut que » devant : la forme <b>change</b> (il fait → qu\'il fasse) ? C\'est le subjonctif.',
+  'imper|present': 'À l\'impératif, il n\'y a <b>pas de sujet</b> (<i>Range !</i>). Au présent, il y en a un (<i>Tu ranges</i>).',
+  'pref|suf': 'Préfixe = au <b>DÉBUT</b> du mot. Suffixe = à la <b>FIN</b>.',
+  'pref|rad': 'Le radical est la <b>base</b> du mot ; le préfixe est ajouté <b>devant</b>.',
+  'rad|suf': 'Le radical est la <b>base</b> du mot ; le suffixe est ajouté <b>derrière</b>.',
+  'excl|inj': 'Exclamative = une <b>émotion</b>. Injonctive = un <b>ordre</b> ou un conseil, même avec un « ! ».',
+  'decl|excl': 'Exclamative = « ! » et une émotion (Quel… ! Comme… !). Déclarative = un point et une simple information.',
+  'decl|inj': 'Déclarative = elle <b>informe</b>. Injonctive = elle <b>ordonne</b> ou conseille.',
+  'th_mono|th_tirade': 'Monologue = un personnage <b>seul</b> sur scène. Tirade = une longue réplique, mais d\'autres personnages sont <b>là</b> pour l\'écouter.',
+  'th_repl|th_tirade': 'Une tirade, c\'est une réplique <b>longue</b>.',
+  'th_dial|th_repl': 'Réplique = ce que dit <b>un</b> personnage. Dialogue = l\'<b>échange</b> entre plusieurs.',
+  'th_dial|th_stich': 'Stichomythie = un dialogue avec des répliques <b>très courtes</b> et rapides.',
+  'th_repl|th_stich': 'Stichomythie = <b>plusieurs</b> répliques très courtes qui s\'enchaînent.',
+  'th_aparte|th_mono': 'Monologue = <b>seul</b> sur scène. Aparté = d\'autres personnages sont là, mais <b>n\'entendent pas</b>.',
+  'th_acte|th_scene': 'Acte = <b>grande</b> partie. Scène = <b>petite</b> partie, à l\'intérieur d\'un acte.',
+  'th_comedie|th_farce': 'La farce est une comédie <b>courte</b> et plus grossière (tromperies, coups de bâton).',
+  'th_comedie|th_trag': 'Comédie = finit <b>bien</b>. Tragédie = finit <b>mal</b>.',
+  'th_denou|th_prol': 'Prologue = le <b>début</b>. Dénouement = la <b>fin</b>.',
+  'th_coup|th_quipro': 'Quiproquo = une <b>confusion</b> entre personnes ou choses. Coup de théâtre = un <b>événement surprise</b> qui change l\'action.',
+  'th_didas|th_mes': 'Didascalie = indication <b>écrite dans le texte</b> par l\'auteur. Mise en scène = le <b>travail pour jouer</b> la pièce sur scène.',
+  'fs_comp|fs_meta': 'Cherche un « <b>comme</b> » (ou tel, pareil à, ressembler à) : il y en a un → comparaison ; aucun → métaphore.',
+  'fs_anti|fs_oxy': 'Les deux contraires sont <b>collés</b> (<i>soleil noir</i>) → oxymore. <b>Séparés</b> dans la phrase (<i>je vis, je meurs</i>) → antithèse.',
+  'fs_enum|fs_grad': 'Gradation = les mots <b>montent</b> en force. Accumulation = juste une <b>liste</b>.',
+  'fs_ana|fs_enum': 'Anaphore = le <b>même</b> mot répété au début. Accumulation = des mots <b>différents</b> en liste.',
+  'fs_grad|fs_hyper': 'Hyperbole = <b>une</b> exagération. Gradation = une <b>suite</b> de mots de plus en plus forts.',
+  'fs_allit|fs_asson': 'Allitération = son de <b>consonne</b> (sss, rrr). Assonance = son de <b>voyelle</b> (ou, i, an).',
+  'fs_euph|fs_lito': 'Euphémisme = <b>adoucir</b> une chose dure. Litote = dire <b>moins</b> pour faire entendre plus (souvent avec « pas »).',
+  'fs_meta|fs_perso': 'Personnification = une chose devient <b>humaine</b>. Métaphore = on remplace une chose par une <b>autre image</b>.',
+  'fs_hyper|fs_lito': 'Hyperbole = on dit <b>PLUS</b>. Litote = on dit <b>MOINS</b>.'
+};
+// clés remises dans l'ordre alphabétique
+Object.keys(SN_PAIRS).forEach(k => { const n = k.split('|').sort().join('|'); if (n !== k) { SN_PAIRS[n] = SN_PAIRS[n] || SN_PAIRS[k]; delete SN_PAIRS[k]; } });
+const SN_CC = ['cct', 'ccl', 'ccm', 'ccc', 'ccb', 'ccmoy'];
+
+function sniperContrast(good, bad) {
+  const key = [good, bad].sort().join('|');
+  if (SN_PAIRS[key]) return SN_PAIRS[key];
+  if (SN_CC.includes(good) && SN_CC.includes(bad))
+    return 'Change de question : <b>Quand ?</b> → temps · <b>Où ?</b> → lieu · <b>Comment ?</b> → manière · <b>Pourquoi ?</b> → cause · <b>Dans quel but ?</b> → but · <b>Avec quoi ?</b> → moyen.';
+  if ((good === 'cess' && SN_CC.includes(bad)) || (bad === 'cess' && SN_CC.includes(good)))
+    return 'Essaie d\'<b>enlever</b> le groupe : la phrase devient incomplète (« Il va. ») → complément essentiel. Elle tient encore → complément circonstanciel.';
+  if (good === 'fs_comp' || bad === 'fs_comp')
+    return 'Cherche un <b>outil de comparaison</b> (comme, tel, pareil à, ressembler à, plus… que). Il y en a un → comparaison. Il n\'y en a pas → ce n\'en est pas une.';
+  if (['ind', 'princ'].includes(good) && ['srel', 'sconj', 'scirc'].includes(bad) || ['ind', 'princ'].includes(bad) && ['srel', 'sconj', 'scirc'].includes(good))
+    return 'Une subordonnée commence par un mot qui l\'accroche (qui, que, quand, parce que…) et <b>ne tient pas seule</b>. Une indépendante ou une principale pourrait faire une phrase toute seule.';
+  return '';
+}
+
+function sniperTargetRef(item) {
+  const m = item[0].match(/\[\[(.+?)\]\]/);
+  const t = m ? m[1] : '';
+  return t && t.length <= 28 ? `« <b>${sniperEsc(t)}</b> »` : 'le passage encadré';
+}
+
+// Bloc de correction quand la réponse est fausse
+function sniperFixHTML(cur, info) {
+  const cat = cur.it[1], c = GRAM_CATS[cat];
+  const wrong = info.chosen || info.typedCat || null;
+  const w = wrong && GRAM_CATS[wrong] && wrong !== cat ? GRAM_CATS[wrong] : null;
+  const ref = sniperTargetRef(cur.it);
+  const test = (SN_TEST[cat] || '').replace(/\{w\}/g, ref);
+  const contrast = w ? sniperContrast(cat, wrong) : '';
+  const yours = w ? `<span class="sn-chip ko" style="--c:${w.c}">${info.chosen ? 'Tu as choisi' : 'Tu as écrit'} : ${w.i} ${w.n}</span>`
+    : info.typed ? `<span class="sn-chip ko">Tu as écrit : « ${sniperEsc(info.typed)} »</span>` : '';
+  let n = 0;
+  const step = (title, body) => body ? `<div class="sn-step"><div class="sn-step-h"><span class="sn-step-n">${++n}</span>${title}</div><div>${body}</div></div>` : '';
+  return `<div class="sn-fix" style="--c:${c.c}">
+      <div class="sn-fix-top">${info.gaveUp ? '🤷 Pas de souci, on regarde ensemble.' : '❌ Pas tout à fait !'}</div>
+      <div class="sn-chips">${yours}<span class="sn-chip ok" style="--c:${c.c}">✅ Bonne réponse : ${c.i} ${SN_FULL[cat] || c.n}</span></div>
+      ${step('🔍 Pourquoi, ici ?', cur.it[2])}
+      ${step('🧪 Le test à faire', test)}
+      ${w ? step(`⚖️ ${w.n} ou ${c.n} ?`, contrast || `Ce que tu as choisi, <b>${w.n}</b>, c'est : ${w.r} Ce n'est pas le cas ici.`) : ''}
+      <div class="sn-memo">🧠 <b>${c.n}</b> : ${c.r}</div>
+      <div class="sn-fix-btns">
+        <button class="btn sn-calm" onclick="sniperSpeakFix()">🔊 Écouter</button>
+        <button class="btn btn-accent" onclick="sniperNext()">J'ai compris ➜</button>
+      </div>
+      <div class="sn-again">🔁 Cette phrase reviendra un peu plus tard dans la partie.</div>
+    </div>`;
+}
+
+function sniperSpeakFix() {
+  try {
+    const box = document.querySelector('.sn-fix'); if (!box || !window.speechSynthesis) return;
+    speechSynthesis.cancel();
+    const parts = [...box.querySelectorAll('.sn-fix-top, .sn-chip, .sn-step, .sn-memo')].map(e => e.innerText.replace(/[❌✅🔍🧪⚖️🧠🤷]/g, '').replace(/\s+/g, ' ').trim());
+    const u = new SpeechSynthesisUtterance(parts.join('. '));
+    u.lang = 'fr-FR'; u.rate = 0.95;
+    speechSynthesis.speak(u);
+  } catch (e) {}
+}
+
 // ── SNIPER DE MOTS ── toute la grammaire du brevet, en mondes et en 3 niveaux
 const SNIPER_KEY = 'sniperData';
 let sn = null;
@@ -4649,7 +4886,7 @@ function sniperType() {
   if (r.status === 'empty') { v.innerHTML = 'Écris ta réponse dans le trou ✍️'; inp.focus(); return; }
   if (r.status === 'vague') { v.innerHTML = '🤏 Presque ! ' + r.msg; inp.focus(); return; }
   inp.disabled = true;
-  sniperResolve(r.status !== 'ko', inp, { typed: inp.value.trim(), spell: r.status === 'spell' });
+  sniperResolve(r.status !== 'ko', inp, { typed: inp.value.trim(), typedCat: r.typed, spell: r.status === 'spell' });
 }
 
 function sniperHint() {
@@ -4727,19 +4964,14 @@ function sniperResolve(ok, el, info) {
   el.classList.add('sn-ko');
   // La même question revient un peu plus tard : répétition espacée dans la partie.
   sn.queue.splice(Math.min(sn.queue.length, sn.idx + 4), 0, cur);
-  const yours = info.chosen && GRAM_CATS[info.chosen] ? `Tu as choisi : ${GRAM_CATS[info.chosen].n}.`
-    : info.typed ? `Tu as écrit : « ${sniperEsc(info.typed)} ».` : '';
-  document.getElementById('snFeedback').innerHTML = `
-    <div class="sn-why" style="--c:${c.c}">
-      <div>${info.gaveUp ? '🤷' : '❌'} C'était : <b>${c.i} ${fullName}</b></div>
-      ${yours ? `<div class="sn-yours">${yours}</div>` : ''}
-      <div class="sn-why-r">${cur.it[2]}</div>
-      <button class="btn btn-accent" style="width:100%;margin-top:12px" onclick="sniperNext()">Continuer ➜</button>
-    </div>`;
+  const fb = document.getElementById('snFeedback');
+  fb.innerHTML = sniperFixHTML(cur, info);
+  setTimeout(() => { try { fb.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }, 80);
 }
 
 function sniperNext() {
   if (!sn || !sn.locked) return;
+  try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
   sn.idx++; sn.done++; sn.locked = false; sn.paused = false;
   if (sn.mode === 'calme' && sn.done >= 12) return sniperEnd();
   if (sn.mode === 'defi' && sn.timeLeft <= 0) return sniperEnd();
