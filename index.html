@@ -959,14 +959,12 @@ body {
 #snShoot.sn-ok { background: var(--green); }
 #snShoot.sn-ko { background: var(--red); }
 #snShoot:disabled { opacity: 0.45; }
-.sn-clue-btn { position: fixed; right: 16px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: 60; width: 52px; height: 52px; border-radius: 50%; border: 2px solid var(--yellow); background: var(--card); color: var(--yellow); font: inherit; font-size: 1.6rem; font-weight: 800; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.35); }
-.sn-clue-btn.used { background: color-mix(in srgb, var(--yellow) 22%, var(--card)); }
-.sn-clue-btn.on { background: var(--yellow); color: #222; }
-.sn-clue { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border: 2px dashed var(--yellow); background: color-mix(in srgb, var(--yellow) 10%, var(--card)); line-height: 1.5; font-size: 1rem; }
-.sn-clue-h { font-weight: 800; color: var(--yellow); margin-bottom: 4px; }
-.sn-clue-h small { font-weight: 400; color: var(--text2); }
-.sn-clue-q { margin-top: 6px; color: var(--text2); font-size: 0.92rem; }
-@media (min-width: 900px) { .sn-clue-btn { bottom: 24px; } }
+.sn-rappel-btn { display: block; margin: 14px auto 0; min-width: 62%; padding: 13px 22px; border-radius: 999px; border: 2px solid var(--yellow); background: var(--card); color: var(--yellow); font: inherit; font-size: 1.05rem; font-weight: 800; cursor: pointer; }
+.sn-rappel-btn.on { background: var(--yellow); color: #222; }
+.sn-clue { margin-top: 12px; padding: 12px; border-radius: 14px; border: 2px dashed var(--yellow); background: color-mix(in srgb, var(--yellow) 8%, var(--card)); }
+.sn-clue-h { font-weight: 800; color: var(--yellow); margin-bottom: 8px; }
+.sn-clue .sn-legend:last-child { margin-bottom: 0; }
+.sn-clue-more { width: 100%; margin-top: 4px; padding: 10px; border-radius: 10px; border: 1px solid color-mix(in srgb, var(--text) 25%, transparent); background: var(--card2); color: var(--text); font: inherit; font-weight: 700; cursor: pointer; }
 .sn-fix { margin-top: 14px; padding: 14px; border-radius: 14px; background: var(--card); border: 2px solid var(--c); display: flex; flex-direction: column; gap: 10px; scroll-margin-top: 70px; }
 .sn-fix-top { font-size: 1.15rem; font-weight: 800; text-align: center; }
 .sn-chips { display: flex; flex-direction: column; gap: 6px; }
@@ -981,6 +979,9 @@ body {
 .sn-fix-btns { display: grid; grid-template-columns: 1fr 2fr; gap: 10px; }
 .sn-fix-btns .btn { padding: 13px 8px; }
 .sn-again { text-align: center; color: var(--text2); font-size: 0.85rem; }
+.sn-clue .sn-legend { margin-bottom: 8px; }
+.sn-clue .sn-legend:last-child { margin-bottom: 0; }
+.sn-clue { scroll-margin-bottom: 90px; }
 
 /* LARGE SCREEN SIDEBAR */
 @media (min-width: 1024px) {
@@ -4764,8 +4765,7 @@ function sniperWorldIntro(id) {
   const st = d.w[sniperSKey(id, lvl)] || {};
   const next = lvl < 3 && sniperStars(st.acc || 0) >= 2
     ? `<button class="sn-next" onclick="sniperSetLevel(${lvl + 1}, '${id}')">🚀 Tu as ${sniperStars(st.acc)} étoiles ici : passe au niveau ${lvl + 1} !</button>` : '';
-  const legend = w.cats.map(k => { const c = GRAM_CATS[k];
-    return `<div class="sn-legend" style="--c:${c.c}"><div class="sn-legend-h">${c.i} ${c.n}</div><div class="sn-legend-r">${c.r}</div></div>`; }).join('');
+  const legend = sniperLegendHTML(w.cats);
   const L = SN_LEVELS[lvl];
   document.getElementById('sniperContent').innerHTML = `
     <div class="sn-intro">
@@ -4827,8 +4827,8 @@ function sniperAnswerZone(cur) {
     sn.opts = sniperOptions(cur);
     return `<div class="sn-grid">${sn.opts.map(k => { const c = GRAM_CATS[k];
       return `<button class="sn-btn${c.n.length > 16 ? ' sn-long' : ''}" style="--c:${c.c}" onclick="sniperAnswer('${k}', this)"><span class="sn-btn-i">${c.i}</span>${c.n}</button>`; }).join('')}</div>
-      <div id="snClue" class="sn-clue" role="status" hidden></div>
-      <button id="snClueBtn" class="sn-clue-btn" onclick="sniperClue()" aria-label="Indice" aria-expanded="false">?</button>`;
+      <button id="snClueBtn" class="sn-rappel-btn" onclick="sniperClue()" aria-expanded="false">📌 Rappel</button>
+      <div id="snClue" class="sn-clue" role="region" aria-label="Rappel" hidden></div>`;
   }
   if (sn.lvl === 2) {
     const groups = sniperFamily(cur);
@@ -4899,21 +4899,28 @@ function sniperHint() {
   document.getElementById('snIn').focus();
 }
 
-// Niveau 1 : un seul indice par question (la règle de la bonne réponse, sans la nommer)
+// Rappel du monde, comme sur l'écran d'accueil du monde.
+function sniperLegendHTML(keys) {
+  return keys.map(k => { const c = GRAM_CATS[k];
+    return `<div class="sn-legend" style="--c:${c.c}"><div class="sn-legend-h">${c.i} ${c.n}</div><div class="sn-legend-r">${c.r}</div></div>`; }).join('');
+}
+
+// Niveau 1 : le bouton « Rappel » affiche ou masque le rappel du monde de la question.
+// D'abord les notions des 4 réponses proposées, puis le reste du rappel sur demande.
 function sniperClue() {
   if (sn.locked) return;
   const box = document.getElementById('snClue'), btn = document.getElementById('snClueBtn');
-  if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); btn.setAttribute('aria-expanded', 'false'); return; }
-  if (!sn.hint) {
-    sn.hint = true;
-    const c = GRAM_CATS[sniperCurrent().it[1]];
-    let rule = c.r;
-    [c.n, SN_FULL[sniperCurrent().it[1]] || ''].filter(Boolean).forEach(n => {
-      rule = rule.replace(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g, '\\// ── INIT ──'), 'gi'), '…');
-    });
-    box.innerHTML = `<div class="sn-clue-h">💡 Indice <small>(points divisés par 2)</small></div><div>${rule}</div><div class="sn-clue-q">Quelle réponse correspond à cette règle ?</div>`;
+  if (!box.hidden) { box.hidden = true; btn.classList.remove('on'); btn.setAttribute('aria-expanded', 'false'); btn.textContent = '📌 Rappel'; return; }
+  if (!box.innerHTML) {
+    const cur = sniperCurrent();
+    const shown = (sn.opts || []).filter(k => GRAM_CATS[k]);
+    const rest = cur.w.cats.filter(k => !shown.includes(k));
+    box.innerHTML = `<div class="sn-clue-h">📌 Rappel : ${cur.w.icon} ${cur.w.title}</div>
+      ${sniperLegendHTML(shown)}
+      ${rest.length ? `<button class="sn-clue-more" onclick="this.nextElementSibling.hidden=false;this.remove()">📖 Voir tout le rappel du monde (${rest.length} autre${rest.length > 1 ? 's' : ''})</button><div hidden>${sniperLegendHTML(rest)}</div>` : ''}`;
   }
-  box.hidden = false; btn.classList.add('on', 'used'); btn.setAttribute('aria-expanded', 'true');
+  box.hidden = false; btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true'); btn.textContent = '✖ Masquer le rappel';
+  setTimeout(() => { try { box.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } catch (e) {} }, 60);
 }
 
 function sniperGiveUp() {
